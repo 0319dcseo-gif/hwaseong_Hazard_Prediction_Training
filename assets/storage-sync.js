@@ -562,6 +562,25 @@
       .catch(function () { return null; });
   }
 
+  /**
+   * 사전진단(Form A) vs 사후진단(Form B 동형 변형: postVariant) 문항 해소
+   * - 동일한 위험 원리·평가 구역은 유지하되, 사후에는 날씨·시점·배치를 바꿔 단순 암기를 방지합니다.
+   */
+  function resolveQuestionForPhase(q, phase) {
+    if (!q) return q;
+    var base = JSON.parse(JSON.stringify(q));
+    if (phase === 'post' && base.postVariant && typeof base.postVariant === 'object') {
+      var pv = base.postVariant;
+      ['title', 'env', 'onsetSec', 'situation', 'precursor', 'explanation', 'cueActor', 'ambient', 'hazards', 'pptRef', 'factorTags'].forEach(function (k) {
+        if (pv[k] !== undefined) base[k] = JSON.parse(JSON.stringify(pv[k]));
+      });
+      base._formType = 'B';
+    } else {
+      base._formType = 'A';
+    }
+    return base;
+  }
+
   window.HazardSync = {
     getConfig: getConfig,
     getApiUrl: getApiUrl,
@@ -575,6 +594,7 @@
     formatStudentCode: formatStudentCode,
     getEffectiveSettings: getEffectiveSettings,
     getEffectiveQuestionBank: getEffectiveQuestionBank,
+    resolveQuestionForPhase: resolveQuestionForPhase,
     saveLocalCustomization: saveLocalCustomization,
     resetLocalCustomization: resetLocalCustomization,
     syncRemoteConfigAndQuestions: syncRemoteConfigAndQuestions,

@@ -199,11 +199,27 @@
     if (roadStyle === 'school') {
       g.fillStyle = '#b44343';
       g.fillRect(x2px(-3.35), 0, x2px(4.05) - x2px(-3.35), 1024);
+      // 화성센터 시가지 주행 PPT 상황(5): 어린이보호구역 황색 지그재그 서행 노면표시!
       g.save();
+      g.strokeStyle = '#facc15';
+      g.lineWidth = 14;
+      g.lineJoin = 'miter';
+      [3.78, -3.10].forEach(function (baseWx) {
+        g.beginPath();
+        var zSteps = 8;
+        var segH = 1024 / zSteps;
+        for (var zi = 0; zi <= zSteps; zi++) {
+          var zx = x2px(baseWx + (zi % 2 === 0 ? 0.24 : -0.24));
+          var zy = zi * segH;
+          if (zi === 0) g.moveTo(zx, zy);
+          else g.lineTo(zx, zy);
+        }
+        g.stroke();
+      });
       var scx = x2px(1.85);
       g.fillStyle = '#fef08a';
       g.font = '900 32px sans-serif'; g.textAlign = 'center';
-      g.fillText('어린이보호', scx, 260);
+      g.fillText('어린이보호구역', scx, 260);
       g.strokeStyle = '#ffffff'; g.lineWidth = 10;
       g.beginPath(); g.arc(scx, 420, 62, 0, Math.PI * 2); g.stroke();
       g.fillStyle = '#ffffff'; g.font = '900 66px sans-serif';
@@ -741,12 +757,22 @@
       bodyGroup.add(winBand, rearGlass, frontGlass, bumper);
 
       if (o.isVan && colHex === 0xfacc15) {
-        // 어린이보호차량 상단 노란 둥근 표지판 + 경광등
+        // 화성센터 시가지 상황(7): 어린이통학버스 상단 적색·황색 점멸등(제51조) + 좌측 정지(STOP) 표지판!
         var badgePlane = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.72, 0.28), new THREE.MeshBasicMaterial({ map: gl.textures.schoolBadge }));
         badgePlane.position.set(0, h + 0.14, len / 2 + 0.02);
-        var bL = makeGlowSprite(gl.textures.glowAmber, 0.75, 0.75); bL.position.set(-w * 0.36, h + 0.12, len * 0.44);
-        var bR = makeGlowSprite(gl.textures.glowRed, 0.75, 0.75); bR.position.set(w * 0.36, h + 0.12, len * 0.44);
-        bodyGroup.add(badgePlane, bL, bR);
+        var redDomeMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        var ambDomeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        var domeRL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), redDomeMat); domeRL.position.set(-w * 0.36, h + 0.12, len * 0.42);
+        var domeAL = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), ambDomeMat); domeAL.position.set(-w * 0.21, h + 0.11, len * 0.42);
+        var domeAR = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), ambDomeMat); domeAR.position.set(w * 0.21, h + 0.11, len * 0.42);
+        var domeRR = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), redDomeMat); domeRR.position.set(w * 0.36, h + 0.12, len * 0.42);
+        var bL = makeGlowSprite(gl.textures.glowRed, 0.95, 0.95); bL.position.set(-w * 0.36, h + 0.14, len * 0.44);
+        var bR = makeGlowSprite(gl.textures.glowRed, 0.95, 0.95); bR.position.set(w * 0.36, h + 0.14, len * 0.44);
+        // 좌측 측면 펼침 정지(STOP) 표지판
+        var stopSign = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 8), new THREE.MeshBasicMaterial({ color: 0xdc2626 }));
+        stopSign.rotation.x = Math.PI / 2;
+        stopSign.position.set(-w / 2 - 0.24, h * 0.58, -len * 0.18);
+        bodyGroup.add(badgePlane, domeRL, domeAL, domeAR, domeRR, bL, bR, stopSign);
       } else if (o.isBus) {
         var stripe = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, 0.22, len * 0.96), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
         stripe.position.y = 0.34 + bh * 0.36;
@@ -839,9 +865,11 @@
     var wRad = (o.isBus || o.isCargoTruck) ? 0.42 : 0.35;
     var wGeo = new THREE.CylinderGeometry(wRad, wRad, 0.25, 18); wGeo.rotateZ(Math.PI / 2);
     var rGeo = new THREE.CylinderGeometry(wRad * 0.58, wRad * 0.58, 0.27, 14); rGeo.rotateZ(Math.PI / 2);
-    [[-w / 2 + 0.06, -len * 0.30], [w / 2 - 0.06, -len * 0.30], [-w / 2 + 0.06, len * 0.30], [w / 2 - 0.06, len * 0.30]].forEach(function (wp) {
+    [[-w / 2 + 0.06, -len * 0.30], [w / 2 - 0.06, -len * 0.30], [-w / 2 + 0.06, len * 0.30], [w / 2 - 0.06, len * 0.30]].forEach(function (wp, wIdx) {
       var wg = new THREE.Group(); wg.position.set(wp[0], wRad, wp[1]);
       wg.add(new THREE.Mesh(wGeo, tireMat), new THREE.Mesh(rGeo, rimMat));
+      // 화성센터 시가지 상황(6): 정차 버스 앞바퀴 좌측 꺾임(진출 대기 전조!)
+      if (o.steerLeft && wIdx < 2) wg.rotation.y = 0.34;
       g.add(wg); wheels.push(wg);
     });
     g.userData.wheels = wheels;
@@ -1240,9 +1268,27 @@
         return { mesh: buildRoundedVehicle({ color: 0xf1f5f9, isReversing: true }), cls: 'reversing_car', motionType: 'road_fixed', isVeh: true };
       case 'bus_stopped_ahead':
       case 'bus_front_ped':
-        return { mesh: buildRoundedVehicle({ color: 0x2563eb, isBus: true, width: 2.30, height: 2.80, length: 7.8 }), cls: 'bus_occluder', hazardBlink: true, frontPed: kind === 'bus_front_ped', motionType: 'road_fixed', isVeh: true };
+        return { mesh: buildRoundedVehicle({ color: 0x2563eb, isBus: true, steerLeft: true, width: 2.30, height: 2.80, length: 7.8 }), cls: 'bus_occluder', hazardBlink: true, frontPed: kind === 'bus_front_ped', motionType: 'road_fixed', isVeh: true };
       case 'yellow_van':
         return { mesh: buildRoundedVehicle({ color: 0xfacc15, isVan: true, width: 1.94, height: 2.00, length: 4.8 }), cls: 'school_van', hazardBlink: true, motionType: 'road_fixed', isVeh: true };
+      case 'roundabout_cutin':
+        return { mesh: buildRoundedVehicle({ color: 0x38bdf8 }), cls: 'highway_merge', motionType: 'traffic', isVeh: true };
+      case 'road_debris': {
+        // 화성센터 시가지 상황(1): 갓길 사고차 주변 파편 잔해물 (도로 고정!)
+        var THREEd = window.THREE;
+        var dg = new THREEd.Group();
+        addGroundShadow(dg, 2.2, 1.4);
+        var dMat1 = new THREEd.MeshLambertMaterial({ color: 0xe2e8f0 });
+        var dMat2 = new THREEd.MeshLambertMaterial({ color: 0x334155 });
+        var bumperFrag = new THREEd.Mesh(new THREEd.BoxGeometry(1.15, 0.22, 0.34), dMat1);
+        bumperFrag.position.set(-0.3, 0.14, 0.2); bumperFrag.rotation.y = 0.42;
+        var wheelFrag = new THREEd.Mesh(new THREEd.CylinderGeometry(0.28, 0.28, 0.16, 14), dMat2);
+        wheelFrag.position.set(0.55, 0.10, -0.25);
+        var coneFrag = new THREEd.Mesh(new THREEd.ConeGeometry(0.24, 0.65, 10), new THREEd.MeshLambertMaterial({ color: 0xf97316 }));
+        coneFrag.position.set(0.12, 0.18, 0.55); coneFrag.rotation.z = 1.25;
+        dg.add(bumperFrag, wheelFrag, coneFrag);
+        return { mesh: dg, cls: 'prop', motionType: 'road_locked' };
+      }
       case 'cargo_truck_ahead':
         return { mesh: buildRoundedVehicle({ isCargoTruck: true, width: 2.12, height: 2.42, length: 5.9 }), cls: 'cargo_truck', motionType: 'traffic', isVeh: true };
       case 'slow_tractor':
@@ -1274,6 +1320,32 @@
       case 'child_chasing':
       case 'under_mirror_child':
         return { mesh: buildRoundedHuman({ isChild: true, coatColor: 0xf97316, pantsColor: 0x2563eb, poseMode: 'child_peek_dart' }), cls: 'human', motionType: 'road_fixed' };
+      case 'dog_child_dash': {
+        // 화성센터 시가지 상황(8): 강아지가 먼저 튀어나오고 어린이가 따라 뛰어나오는 3D 동반 액터!
+        var THREEdog = window.THREE;
+        var childMesh = buildRoundedHuman({ isChild: true, coatColor: 0xf59e0b, pantsColor: 0x1d4ed8, poseMode: 'child_peek_dart' });
+        var dogG = new THREEdog.Group();
+        var dogFur = new THREEdog.MeshLambertMaterial({ color: 0xd97706 });
+        var dogLight = new THREEdog.MeshLambertMaterial({ color: 0xfef3c7 });
+        var dBody = new THREEdog.Mesh(new THREEdog.BoxGeometry(0.32, 0.28, 0.58), dogFur);
+        dBody.position.set(0, 0.34, 0);
+        var dHead = new THREEdog.Mesh(new THREEdog.SphereGeometry(0.17, 12, 10), dogFur);
+        dHead.position.set(0, 0.52, -0.30);
+        var dSnout = new THREEdog.Mesh(new THREEdog.SphereGeometry(0.08, 8, 8), dogLight);
+        dSnout.position.set(0, 0.48, -0.44);
+        var dTail = new THREEdog.Mesh(new THREEdog.CylinderGeometry(0.03, 0.04, 0.26, 8), dogFur);
+        dTail.position.set(0, 0.48, 0.32); dTail.rotation.x = -0.55;
+        var dCollar = new THREEdog.Mesh(new THREEdog.TorusGeometry(0.12, 0.03, 6, 12), new THREEdog.MeshBasicMaterial({ color: 0xef4444 }));
+        dCollar.position.set(0, 0.44, -0.18); dCollar.rotation.x = Math.PI / 2;
+        [[-0.10, -0.18], [0.10, -0.18], [-0.10, 0.18], [0.10, 0.18]].forEach(function (lp) {
+          var leg = new THREEdog.Mesh(new THREEdog.CylinderGeometry(0.04, 0.04, 0.24, 8), dogFur);
+          leg.position.set(lp[0], 0.12, lp[1]); dogG.add(leg);
+        });
+        dogG.add(dBody, dHead, dSnout, dTail, dCollar);
+        dogG.position.set(0, 0, -1.05); // 어린이 1m 앞쪽에서 먼저 뛰어나감!
+        childMesh.add(dogG);
+        return { mesh: childMesh, cls: 'human', isChildDash: true, motionType: 'road_fixed' };
+      }
       case 'cyclist_cross':
         return { mesh: buildMotorcycle(false, true), cls: 'rider', motionType: 'road_fixed' };
       case 'kickboard_dark':
@@ -2275,8 +2347,9 @@
                 setVehicleLights(a.mesh, active, a.postP.x < a.preP.x && hazardBlinkOn, a.postP.x > a.preP.x && hazardBlinkOn);
               }
             } else {
-              // 일반 성인 보행자는 갑자기 확 튀어나오지 않고 일정한 속도로 자연스럽게 차로 진입!
-              if (a.sp.cls === 'human') {
+              // 일반 성인 보행자는 일정 속도로 자연스럽게 진입, 어린이/강아지(dog_child_dash)는 돌발 진입!
+              var isQuickChild = (a.sp.cls === 'human' && (a.kind === 'child_from_van' || a.kind === 'dog_child_dash'));
+              if (a.sp.cls === 'human' && !isQuickChild) {
                 var adultWalkT = clamp((elapsed - onset * 0.35) / 1.65, 0, 1);
                 wx = lerp(a.preP.x, a.postP.x, adultWalkT);
               } else {
@@ -2307,7 +2380,7 @@
               }
             } else if (a.sp.cls === 'human') {
               a.mesh.rotation.y = a.postP.x < a.preP.x ? -Math.PI / 2 : (a.mirrorSlot === 'under' ? -Math.PI / 2 : Math.PI / 2);
-              var isChildActor = (a.kind === 'child_from_van' || a.kind === 'child_chasing' || a.kind === 'under_mirror_child');
+              var isChildActor = (a.kind === 'child_from_van' || a.kind === 'child_chasing' || a.kind === 'under_mirror_child' || a.kind === 'dog_child_dash');
               applyHumanPose(a.mesh.userData.rig, elapsed, isChildActor ? active : false);
             } else if (a.sp.cls === 'rider') {
               a.mesh.rotation.y = (!a.isMirror && a.postP.x < a.preP.x) ? -Math.PI * 0.36 : 0;
@@ -2498,20 +2571,28 @@
       if (reveal || editorMode) {
         if (question.type === 'reaction' && question.cueActor) {
           var rc = cueScreenPt || { x: W * 0.5, y: H * 0.48 };
-          var shortCue = (question.cueActor.label || '핵심 위험요인').slice(0, 22);
+          var shortCue = (question.cueActor.label || '핵심 위험요인').slice(0, 26);
           drawKytdCallout(ctx, rc.x, rc.y, 50, '#ef4444', '핵심위험: ' + shortCue);
         }
         if (question.type === 'hotspot' && Array.isArray(question.hazards)) {
           var hitIds = (state && state.hitIds) || {};
           var letters = ['A', 'B', 'C', 'D', 'E'];
+          var showFullFactor = !!(state && state.briefFactorOverlay);
           question.hazards.forEach(function (hz, idx) {
             var hc = hzScreenPts[hz.id] || { x: hz.x * W, y: hz.y * H };
             var matched = !!hitIds[hz.id];
-            var col = editorMode ? '#f59e0b' : (matched ? '#16a34a' : '#dc2626');
-            var tag = '위험 ' + (letters[idx] || (idx + 1)) + (editorMode ? '' : (matched ? ' (인지✓)' : ' (놓침!)'));
+            var col = editorMode ? '#f59e0b' : (showFullFactor ? '#2563eb' : (matched ? '#16a34a' : '#dc2626'));
+            var tag = showFullFactor
+              ? ('위험 ' + (letters[idx] || (idx + 1)) + ': ' + (hz.label || '').slice(0, 24))
+              : ('위험 ' + (letters[idx] || (idx + 1)) + (editorMode ? '' : (matched ? ' (인지✓)' : ' (놓침!)')));
             drawKytdCallout(ctx, hc.x, hc.y, 48, col, tag);
           });
         }
+      }
+
+      // 관리자 프로젝터 [📖 1~3단계 해설 펼치기] 연동: 대시보드 영역에 각 위험 요인 HUD 카드 오버레이 (시야·미러 0% 가림!)
+      if (state && state.briefFactorOverlay) {
+        drawBriefingFactorOverlay(ctx, question);
       }
 
       if (state && state.practiceGuideSpot) {
@@ -2553,6 +2634,62 @@
       }
     }
   };
+
+  function drawBriefingFactorOverlay(ctx, question) {
+    if (!question) return;
+    var tags = Array.isArray(question.factorTags) && question.factorTags.length
+      ? question.factorTags
+      : (question.type === 'reaction'
+        ? [(question.cueActor && question.cueActor.label) || question.title]
+        : (question.hazards || []).map(function (h) { return h.label; }));
+
+    var boxW = 736;
+    var boxH = 128;
+    var bx = (W - boxW) / 2;
+    var by = H - boxH - 10;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+    rr(ctx, bx, by, boxW, boxH, 14);
+    ctx.fill();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // 상단 헤더 바 (핵심 위험 요인 + 화성센터 시가지 연계 배지)
+    ctx.fillStyle = '#f59e0b';
+    rr(ctx, bx + 12, by + 10, 148, 24, 7);
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '900 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('📌 핵심 위험 요인', bx + 22, by + 22);
+
+    if (question.pptRef) {
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '800 13px sans-serif';
+      ctx.fillText('· ' + String(question.pptRef).slice(0, 44), bx + 168, by + 22);
+    }
+
+    // 위험 요인 항목 1~2개 (크고 선명하게 빔프로젝터 가독성 극대화)
+    var nums = ['①', '②', '③'];
+    tags.slice(0, 2).forEach(function (t, i) {
+      var ty = by + 54 + i * 25;
+      ctx.fillStyle = i === 0 ? '#fca5a5' : '#93c5fd';
+      ctx.font = '900 15px sans-serif';
+      ctx.fillText((nums[i] || '•') + ' ' + String(t).slice(0, 46), bx + 16, ty);
+    });
+
+    // 하단 전조 단서 1줄 요약
+    var preLine = question.precursor || question.explanation || '';
+    if (preLine) {
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 13px sans-serif';
+      ctx.fillText('👀 전조: ' + String(preLine).slice(0, 56) + (preLine.length > 56 ? '…' : ''), bx + 16, by + 108);
+    }
+    ctx.restore();
+  }
 
   function drawKytdCallout(ctx, x, y, r, color, label) {
     ctx.save();

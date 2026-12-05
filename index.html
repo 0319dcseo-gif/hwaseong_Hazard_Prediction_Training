@@ -39,7 +39,7 @@
         <label class="field-label">2. 훈련 단계 선택</label>
         <div class="phase-toggle">
           <button type="button" class="phase-btn active" data-phase="pre">🟦 교육 전 (사전진단)</button>
-          <button type="button" class="phase-btn" data-phase="post">🟩 교육 후 (향상측정)</button>
+          <button type="button" class="phase-btn" data-phase="post">🟩 교육 후 (동형 향상측정)</button>
         </div>
       </div>
 
@@ -78,7 +78,7 @@
       <div class="practice-promo-box">
         <div style="flex:1; min-width:220px;">
           <div style="font-size:16px; font-weight:900; color:#92400e;">🎯 처음이신가요? 예시 문제로 먼저 연습해 보세요!</div>
-          <div style="font-size:14px; color:#78350f; margin-top:3px;">번호 입력 전이라도 버튼 위치와 미러·도로 터치 방법을 30초 만에 쉽게 익힐 수 있습니다. (점수 미반영)</div>
+          <div style="font-size:14px; color:#78350f; margin-top:3px;">번호 입력 전이라도 자동 가로화면과 위급정지·위험터치 방법을 30초 만에 익힐 수 있습니다. (점수 미반영)</div>
         </div>
         <button type="button" id="startPracticeBtn" class="btn-practice" style="font-size:16px;">
           예시 문제 2문항 체험하기 ▶
@@ -104,13 +104,33 @@
           🎯 예시 문제 먼저 해보기
         </button>
         <button type="button" id="guideConfirmBtn" class="btn-primary" style="flex:1; min-width:220px; font-size:19px;">
-          이해했습니다 · 시작하기 ▶
+          가로화면 전환 · 시작하기 ▶
         </button>
       </div>
     </section>
 
-    <!-- 3. 실전 문제 풀이 화면 (모바일 전체화면 게임형 + 대시보드 하단 위급정지 버튼) -->
+    <!-- 3. 실전 문제 풀이 화면 (자동 가로 회전 + 확인 게이트 + 게임형 대시보드) -->
     <section id="screenQuiz" class="card" style="display:none;">
+      <!-- 자동 가로 회전 확인 게이트 (어른들이 화면 회전 확인 후 버튼 누르고 시작!) -->
+      <div id="rotateGateOverlay" class="rotate-gate-overlay" style="display:none;">
+        <div class="rotate-gate-card">
+          <div class="rotate-gate-icon">📱 ➔ 📺</div>
+          <h2 id="rotateGateStatusTitle" class="rotate-gate-title">🔄 화면을 자동으로 가로로 돌렸습니다!</h2>
+          <p id="rotateGateStatusDesc" class="rotate-gate-desc">
+            스마트폰을 <strong>옆으로 편하게 눕혀 잡으신 뒤</strong>,<br>
+            화면이 가로로 잘 보이면 아래 확인 버튼을 눌러주세요!
+          </p>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <button type="button" id="rotateConfirmBtn" class="rotate-confirm-btn">
+              ✅ 화면이 돌아갔습니다 · 훈련 시작! ▶
+            </button>
+            <button type="button" id="rotateBackBtn" class="ghost-link" style="padding:8px 16px; font-size:14px;">
+              ← 차종·번호 다시 선택하기
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="quiz-top-hud">
         <div class="quiz-header">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -161,7 +181,7 @@
         </div>
       </div>
 
-      <!-- 문항 직후 피드백 바텀 시트 (모바일 잘림 방지) -->
+      <!-- 문항 직후 피드백 바텀 시트 (모바일·가로모드 잘림 방지) -->
       <div id="questionFeedbackBox" style="display:none;">
         <div id="questionFeedbackBanner" class="banner ok" style="font-size:15.5px;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -184,7 +204,7 @@
       <div class="banner info" style="text-align:left; max-width:520px; margin:0 auto 22px;">
         📌 <strong>결과지 안내</strong><br>
         정확한 교육 효과 측정을 위해 지금은 정답과 점수를 공개하지 않습니다.<br>
-        본 교육 이수 후 <strong>[교육 후]</strong> 훈련까지 마치시면 <strong>교육 전·후 비교 종합 결과지 및 문항별 해설</strong>이 제공됩니다.
+        본 교육 이수 후 <strong>[교육 후 (동형 향상측정)]</strong>까지 마치시면 <strong>교육 전·후 비교 종합 결과지 및 문항별 해설</strong>이 제공됩니다.
       </div>
 
       <div style="display:flex; gap:10px; justify-content:center; max-width:420px; margin:0 auto; flex-wrap:wrap;">

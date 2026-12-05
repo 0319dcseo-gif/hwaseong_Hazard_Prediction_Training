@@ -29,7 +29,9 @@
     qFinished: false,
     earlyClicks: 0,
     hotspotClicks: [],
-    lastSavedRecord: null
+    lastSavedRecord: null,
+    hasConfirmedLandscape: false,
+    pendingAfterRotate: null
   };
 
   var els = {};
@@ -256,8 +258,35 @@
     }
 
     $('guideConfirmBtn').addEventListener('click', function () {
-      showScreen('quiz');
-      startCurrentQuestion();
+      enterQuizWithAutoRotate(function () {
+        startCurrentQuestion();
+      });
+    });
+
+    if ($('rotateConfirmBtn')) {
+      $('rotateConfirmBtn').addEventListener('click', function () {
+        state.hasConfirmedLandscape = true;
+        if ($('rotateGateOverlay')) $('rotateGateOverlay').style.display = 'none';
+        var cb = state.pendingAfterRotate;
+        state.pendingAfterRotate = null;
+        if (typeof cb === 'function') cb();
+      });
+    }
+
+    if ($('rotateBackBtn')) {
+      $('rotateBackBtn').addEventListener('click', function () {
+        state.pendingAfterRotate = null;
+        if ($('rotateGateOverlay')) $('rotateGateOverlay').style.display = 'none';
+        cancelLoop();
+        state.isPracticeMode = false;
+        showScreen('entry');
+      });
+    }
+
+    // 실제 기기 회전/크기 변화 감지 시 가상 CSS 90도 회전 자동 동기화
+    window.addEventListener('resize', syncCssLandscapeFallback);
+    window.addEventListener('orientationchange', function () {
+      setTimeout(syncCssLandscapeFallback, 120);
     });
 
     $('brakeReactionBtn').addEventListener('click', function () {
@@ -273,8 +302,17 @@
         handleReactionTrigger();
       } else {
         var rect = els.canvas.getBoundingClientRect();
-        var nx = Math.max(0.01, Math.min(0.99, (ev.clientX - rect.left) / rect.width));
-        var ny = Math.max(0.01, Math.min(0.99, (ev.clientY - rect.top) / rect.height));
+        var rawX, rawY;
+        if (document.body.classList.contains('force-css-landscape')) {
+          // CSS +90° 시계방향 회전 상태 터치 좌표 정밀 역변환!
+          rawX = (ev.clientY - rect.top) / rect.height;
+          rawY = 1 - (ev.clientX - rect.left) / rect.width;
+        } else {
+          rawX = (ev.clientX - rect.left) / rect.width;
+          rawY = (ev.clientY - rect.top) / rect.height;
+        }
+        var nx = Math.max(0.01, Math.min(0.99, rawX));
+        var ny = Math.max(0.01, Math.min(0.99, rawY));
         handleHotspotTap(nx, ny);
       }
     });
@@ -448,11 +486,15 @@
       return;
     }
 
-    state.questions = JSON.parse(JSON.stringify(qList));
+    // 사전진단(Form A) vs 사후진단(Form B 동형 변형) 자동 적용!
+    state.questions = qList.map(function (q) {
+      return Sync.resolveQuestionForPhase ? Sync.resolveQuestionForPhase(q, state.phase) : JSON.parse(JSON.stringify(q));
+    });
     state.isPracticeMode = false;
     state.resumeRealPartAfterPractice = 0;
     state.qIndex = 0;
     state.results = [];
+    state.hasConfirmedLandscape = false;
 
     showPartGuide(1);
   }
@@ -476,8 +518,80 @@
     state.questions = JSON.parse(JSON.stringify(exList));
     state.qIndex = 0;
     state.results = [];
+    enterQuizWithAutoRotate(function () {
+      startCurrentQuestion();
+    });
+  }
+
+  /**
+   * 50~60대 어른용 자동 가로 회전 + 확인 버튼 게이트
+   * - Android: Fullscreen + screen.orientation.lock('landscape')로 물리 화면 자동 회전 시도
+   * - iOS / 회전잠금 폰: CSS 90° 자동 가로 회전(.force-css-landscape) 즉시 적용 (설정 건드릴 필요 없음!)
+   * - 회전 후 [확인] 버튼을 누르면 비로소 타이머와 문제가 시작됩니다.
+   */
+  function syncCssLandscapeFallback() {
+    var inQuiz = document.body.classList.contains('quiz-fullscreen-mode');
+    if (!inQuiz) {
+      document.body.classList.remove('force-css-landscape');
+      return;
+    }
+    var isPortrait = window.innerHeight > window.innerWidth;
+    document.body.classList.toggle('force-css-landscape', isPortrait);
+    updateRotateGateCopy(isPortrait);
+  }
+
+  function updateRotateGateCopy(isForcedCss) {
+    var titleEl = $('rotateGateStatusTitle');
+    var descEl = $('rotateGateStatusDesc');
+    if (!titleEl || !descEl) return;
+    if (isForcedCss) {
+      titleEl.textContent = '🔄 화면을 자동으로 가로로 돌렸습니다!';
+      descEl.innerHTML =
+        '화면 회전 잠금을 푸실 필요 없이 <strong>자동으로 가로 화면</strong>으로 전환했습니다.<br>' +
+        '스마트폰을 <strong>옆으로 편하게 눕혀 잡으신 뒤</strong> 아래 확인 버튼을 눌러주세요!';
+    } else {
+      titleEl.textContent = '📺 가로 전체화면 준비 완료!';
+      descEl.innerHTML =
+        '운전석 시야가 넓게 보이도록 <strong>가로 화면</strong>으로 전환되었습니다.<br>' +
+        '화면이 가로로 잘 보이신다면 아래 <strong>[확인]</strong> 버튼을 눌러 훈련을 시작하세요!';
+    }
+  }
+
+  function enterQuizWithAutoRotate(onReady) {
     showScreen('quiz');
-    startCurrentQuestion();
+    // 1. 네이티브 전체화면 + 가로 고정 시도 (Android Chrome / 삼성인터넷에서 실제 자동 회전!)
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        var fsProm = document.documentElement.requestFullscreen();
+        if (fsProm && fsProm.then) {
+          fsProm.then(function () {
+            try {
+              if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(function () {});
+              }
+            } catch (e) {}
+            setTimeout(syncCssLandscapeFallback, 150);
+          }).catch(function () {
+            syncCssLandscapeFallback();
+          });
+        }
+      } else if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function () {});
+      }
+    } catch (e) {}
+
+    // 2. 회전잠금·iOS 등 세로 상태 기기에는 즉시 CSS 자동 90° 가로 회전 적용
+    syncCssLandscapeFallback();
+
+    // 3. 이미 이번 훈련에서 가로 화면을 확인했으면(예: PART 2 전환) 바로 진행, 처음이면 어른용 확인 게이트 표시!
+    var gate = $('rotateGateOverlay');
+    if (!gate || state.hasConfirmedLandscape) {
+      if (gate) gate.style.display = 'none';
+      if (typeof onReady === 'function') onReady();
+      return;
+    }
+    state.pendingAfterRotate = onReady;
+    gate.style.display = 'flex';
   }
 
   function showEntryError(msg) {
@@ -488,13 +602,14 @@
   function showScreen(name) {
     var isQuiz = name === 'quiz';
     document.body.classList.toggle('quiz-fullscreen-mode', isQuiz);
-    if (isQuiz) {
+    if (!isQuiz) {
+      document.body.classList.remove('force-css-landscape');
+      if ($('rotateGateOverlay')) $('rotateGateOverlay').style.display = 'none';
       try {
-        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(function () {});
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
         }
       } catch (e) {}
-    } else {
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(function () {});
@@ -525,9 +640,10 @@
         '아래 <strong>[🚨 위급정지]</strong> 버튼(또는 화면)을 빠르게 누르세요!';
       $('guideTipBox').innerHTML =
         '<div><strong>💡 꼭 확인해 주세요</strong><br>' +
-        '• <strong>전방 도로</strong>뿐 아니라 <strong>좌·우 사이드미러와 상단 룸미러</strong>에서도 위험이 나타납니다.<br>' +
-        '• 스마트폰을 <strong>가로로 돌리면 게임처럼 더 큰 화면</strong>으로 편하게 보실 수 있습니다.<br>' +
-        '• 위험이 나오기 전에 미리 연타하면 오탐으로 기록됩니다.</div>';
+        '• <strong>시작을 누르면 화면이 자동으로 가로로 돌아갑니다!</strong> 회전 확인 버튼을 누르면 훈련이 시작됩니다.<br>' +
+        '• <strong>전방 도로</strong>뿐 아니라 <strong>좌·우 사이드미러와 상단 룸미러</strong>에서도 위험이 나타납니다.' +
+        (state.phase === 'post' ? '<br>• <strong>📗 교육 후(사후) 동형 평가:</strong> 교육 전과 동일한 위험 원리를 새로운 도로·기상 상황으로 측정합니다.' : '') +
+        '</div>';
     } else {
       $('guideBadge').className = 'q-badge hotspot';
       $('guideBadge').textContent = vMeta.icon + ' ' + vMeta.name + ' · PART 2 (6~10번)';

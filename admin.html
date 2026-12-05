@@ -294,6 +294,10 @@
               <option value="taxi">🚕 택시 과정 시연</option>
               <option value="general">🚗 일반·승용 과정 시연</option>
             </select>
+            <select id="briefFormSelect" style="padding:10px 12px; font-size:14.5px; font-weight:800; border-radius:10px; border:2px solid #0f766e; color:#0f766e;">
+              <option value="pre">📘 사전 문항 (Form A · 강의용)</option>
+              <option value="post">📗 사후 동형 (Form B · 평가 후 해설)</option>
+            </select>
             <button type="button" id="briefSoundBtn" class="btn-secondary" style="padding:10px 13px;">🔊 효과음 ON</button>
           </div>
         </div>
@@ -307,6 +311,7 @@
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:0;">
               <span id="briefTypeBadge" class="q-badge reaction">⭐ 예시 1 · 인지반응 체험</span>
               <strong id="briefTitle" style="font-size:18px; color:#f8fafc;"></strong>
+              <span id="briefPptRefBadge" style="display:none; padding:4px 10px; border-radius:999px; background:rgba(245,158,11,0.2); border:1px solid #f59e0b; color:#fde68a; font-size:12.5px; font-weight:800;"></span>
             </div>
             <button type="button" id="briefFullscreenBtn" class="btn-secondary" style="background:#1e293b; color:#f8fafc; border-color:#475569; padding:8px 14px; font-size:13.5px; font-weight:800;">🖥️ 전체화면 꽉 채우기</button>
           </div>

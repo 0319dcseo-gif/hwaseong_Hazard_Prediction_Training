@@ -1151,3 +1151,126 @@ body.quiz-fullscreen-mode #questionFeedbackBox {
   max-width: 100%;
   margin: 0 auto 8px !important;
 }
+
+/* ==================================================================
+ * 자동 가로 회전 (회전잠금/iOS 완벽 대응 CSS 90° 가로 모드) & 어른용 회전 확인 게이트 (v11.0)
+ * ================================================================== */
+body.quiz-fullscreen-mode.force-css-landscape #screenQuiz {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 100dvh !important;
+  height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape .quiz-top-hud {
+  padding: 4px 12px;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape #quizContextBanner,
+body.quiz-fullscreen-mode.force-css-landscape .viewport-instruction {
+  display: none;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape .quiz-bottom-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  border-top: none;
+  padding: 4px 16px 8px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape .quiz-bottom-dock button {
+  pointer-events: auto;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape .dash-brake-btn {
+  max-width: 300px;
+  padding: 11px 16px;
+  font-size: 17.5px;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape .hotspot-controls {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+body.quiz-fullscreen-mode.force-css-landscape #questionFeedbackBox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 74%;
+  padding: 12px 16px;
+}
+
+/* 자동 가로 회전 확인 게이트 (50~60대 어른도 한눈에 확인 후 시작!) */
+.rotate-gate-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 130;
+  background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 75%);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.rotate-gate-card {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(15, 23, 42, 0.90);
+  border: 2.5px solid #38bdf8;
+  border-radius: 22px;
+  padding: 20px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.rotate-gate-icon {
+  font-size: 38px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.rotate-gate-title {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.rotate-gate-desc {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+.rotate-confirm-btn {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 2px solid #86efac;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.42);
+}
+
+.rotate-confirm-btn:active {
+  transform: scale(0.98);
+}

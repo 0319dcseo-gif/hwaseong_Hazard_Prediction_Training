@@ -18,10 +18,12 @@
     studentPairRows: [],
     brief: {
       vehicleId: 'bus',
+      phaseForm: 'pre', // 'pre' (Form A 강의용) | 'post' (Form B 사후 동형)
       selectedKey: 'ex_0', // 'ex_0', 'ex_1' 또는 'q_0'..'q_9'
       playing: true,
       elapsedSec: 0,
       reveal: false,
+      explainOpen: false,
       braking: false,
       crashed: false,
       simulateAccident: false,
@@ -786,7 +788,9 @@
     }
     var qIdx = parseInt(sk.slice(2), 10) || 0;
     var qArr = (state.bank.vehicles && state.bank.vehicles[vid]) || [];
-    return qArr[qIdx] || null;
+    var rawQ = qArr[qIdx] || null;
+    if (!rawQ) return null;
+    return Sync.resolveQuestionForPhase ? Sync.resolveQuestionForPhase(rawQ, state.brief.phaseForm || 'pre') : rawQ;
   }
 
   function getBriefMaxSec(q) {
@@ -893,6 +897,7 @@
       brakeSuccessBanner: state.brief.brakeSuccessBanner || null,
       crashElapsedSec: state.brief.crashElapsedSec,
       reveal: state.brief.reveal,
+      briefFactorOverlay: !!state.brief.explainOpen,
       hitIds: hitMap,
       clicks: state.brief.clicks,
       practiceGuideSpot: guideSpot
@@ -952,6 +957,7 @@
       state.brief.crashElapsedSec = 0;
       state.brief.clicks = [];
       state.brief.reveal = false;
+      state.brief.explainOpen = false;
       if ($('briefLiveFeedbackToast')) $('briefLiveFeedbackToast').style.display = 'none';
       // 새 문항 선택 시 1~3단계 해설은 기본 접힘 상태로 시작 (빔프로젝터에서 먼저 화면으로 질문·토론 가능!)
       if ($('briefExplainDrawer')) $('briefExplainDrawer').style.display = 'none';
@@ -966,6 +972,14 @@
         (q.type === 'reaction' ? '⚡ 인지반응 측정' : '🎯 복합 위험위치 탐색');
     }
     if ($('briefTitle')) $('briefTitle').textContent = q.title || '';
+    if ($('briefPptRefBadge')) {
+      if (q.pptRef) {
+        $('briefPptRefBadge').textContent = '📚 ' + q.pptRef;
+        $('briefPptRefBadge').style.display = 'inline-block';
+      } else {
+        $('briefPptRefBadge').style.display = 'none';
+      }
+    }
     if ($('briefToggleAnswerBtn')) {
       $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 숨기기' : '🎯 위험 정답 표시';
     }
@@ -1068,6 +1082,13 @@
       renderBriefingDetail(true);
     });
 
+    if ($('briefFormSelect')) {
+      $('briefFormSelect').addEventListener('change', function () {
+        state.brief.phaseForm = $('briefFormSelect').value || 'pre';
+        renderBriefingDetail(true);
+      });
+    }
+
     $('briefPlayPauseBtn').addEventListener('click', function () {
       state.brief.crashed = false;
       state.brief.braking = false;
@@ -1169,13 +1190,30 @@
       $('briefToggleExplainBtn').addEventListener('click', function () {
         var drawer = $('briefExplainDrawer');
         var opening = drawer.style.display === 'none' || !drawer.style.display;
+        var q = getBriefingQuestion();
         drawer.style.display = opening ? 'block' : 'none';
+        state.brief.explainOpen = opening;
+        // 해설을 펼치면 3D 화면 위에도 각 위험 요인 콜아웃 + 핵심요인 카드를 자동 표시!
+        state.brief.reveal = opening;
+        if ($('briefToggleAnswerBtn')) {
+          $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 숨기기' : '🎯 위험 정답 표시';
+        }
         $('briefToggleExplainBtn').textContent = opening ? '🔼 1~3단계 해설 접기' : '📖 1~3단계 해설 펼치기';
-        if (opening) {
+
+        if (opening && q) {
+          if (q.type === 'reaction') {
+            var onset = Number(q.onsetSec || 1.75);
+            if (state.brief.elapsedSec < onset) {
+              state.brief.elapsedSec = onset + 0.50;
+            }
+            state.brief.playing = false;
+            updateBriefSliderUI(getBriefMaxSec(q));
+          }
           setTimeout(function () {
             try { drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
           }, 40);
         }
+        drawBriefingFrame(q);
       });
     }
 
