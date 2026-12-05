@@ -32,8 +32,9 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Pretendard', sans-serif;
   background: #f1f5f9;
   color: var(--text);
-  line-height: 1.48;
+  line-height: 1.52;
   word-break: keep-all;
+  overflow-x: hidden;
 }
 
 button, input, select, textarea {
@@ -146,15 +147,14 @@ button, input, select, textarea {
   font-size: 14px;
 }
 
-/* Status & Banners */
+/* Status & Banners (display:block으로 한글 줄바꿈·모바일 세로 쪼개짐 원천 방지!) */
 .banner {
-  border-radius: 12px;
-  padding: 12px 15px;
-  font-size: 14px;
+  border-radius: 13px;
+  padding: 14px 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
   margin-bottom: 14px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: block;
 }
 
 .banner.info {
@@ -887,3 +887,267 @@ button, input, select, textarea {
 
 .brief-step-card.amber { border-left-color: #f59e0b; background: #fffbeb; }
 .brief-step-card.green { border-left-color: #16a34a; background: #f0fdf4; }
+
+/* ==================================================================
+ * 모바일 50~60대 시인성 강화 & 전체화면 게임형 주행 모드 (v10.0)
+ * ================================================================== */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .brand {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand-badge {
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+  .brand-title {
+    font-size: 15px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .ghost-link {
+    padding: 6px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .app-shell {
+    padding: 10px 10px 36px;
+  }
+  .card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .card-title {
+    font-size: 21px;
+  }
+  .card-desc {
+    font-size: 15px;
+  }
+  .field-label {
+    font-size: 14.5px;
+  }
+  .vehicle-btn .v-head {
+    font-size: 19px;
+  }
+  .vehicle-btn .v-desc {
+    font-size: 13.5px;
+  }
+  .phase-btn {
+    font-size: 16.5px;
+    padding: 14px 8px;
+  }
+  .btn-primary {
+    font-size: 18.5px;
+    padding: 16px 14px;
+  }
+}
+
+/* 전체화면 게임형 주행 평가 모드 */
+body.quiz-fullscreen-mode {
+  overflow: hidden;
+  background: #090d14;
+}
+body.quiz-fullscreen-mode .topbar {
+  display: none !important;
+}
+body.quiz-fullscreen-mode .app-shell {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+body.quiz-fullscreen-mode #screenQuiz {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: #090d14;
+  color: #f8fafc;
+  display: flex !important;
+  flex-direction: column;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.quiz-top-hud {
+  background: rgba(15, 23, 42, 0.96);
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  flex-shrink: 0;
+}
+
+body.quiz-fullscreen-mode .quiz-header {
+  margin-bottom: 6px;
+}
+
+body.quiz-fullscreen-mode .progress-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  margin-bottom: 6px;
+}
+
+body.quiz-fullscreen-mode #quizContextBanner {
+  margin-bottom: 0;
+  padding: 7px 10px;
+  font-size: 13.5px;
+  background: rgba(30, 41, 59, 0.88);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.quiz-stage-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #090d14;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.quiz-fullscreen-mode #viewportWrap {
+  width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  border: none;
+  background: #090d14;
+}
+
+/* 대시보드 하단 위급정지 / 탐색 컨트롤 독 (게임 패드 느낌!) */
+.quiz-bottom-dock {
+  background: linear-gradient(180deg, #111827 0%, #090d14 100%);
+  border-top: 2px solid #1e293b;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  flex-shrink: 0;
+}
+
+body.quiz-fullscreen-mode .viewport-instruction {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f1f5f9;
+  font-size: 14.5px;
+}
+
+.dash-brake-btn {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border: 3px solid #fca5a5;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 30%, #ff4d4d 0%, #dc2626 65%, #991b1b 100%);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #7f1d1d, 0 0 24px rgba(239, 68, 68, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dash-brake-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #7f1d1d;
+}
+
+/* 가로모드(Landscape) 스마트폰: 게임처럼 화면 꽉 채우고 위급정지 버튼을 대시보드 중앙 하단에 오버레이! */
+@media (orientation: landscape) and (max-height: 540px) {
+  .quiz-top-hud {
+    padding: 4px 10px;
+  }
+  body.quiz-fullscreen-mode #quizContextBanner {
+    display: none;
+  }
+  body.quiz-fullscreen-mode .viewport-instruction {
+    display: none;
+  }
+  .quiz-bottom-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    border-top: none;
+    padding: 4px 16px 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .quiz-bottom-dock button {
+    pointer-events: auto;
+  }
+  .dash-brake-btn {
+    max-width: 290px;
+    padding: 11px 16px;
+    font-size: 17px;
+  }
+  body.quiz-fullscreen-mode .hotspot-controls {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* 문항 직후 피드백 바텀 시트 (잘림 없이 항상 다음 버튼 노출!) */
+body.quiz-fullscreen-mode #questionFeedbackBox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 !important;
+  padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  border-top: 3px solid #1d4ed8;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.45);
+  max-height: 54dvh;
+  overflow-y: auto;
+  z-index: 95;
+}
+
+/* PC 빔프로젝터 전용 꽉 찬 예시·강의 시연 스테이지 */
+.briefing-projector-stage {
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #f8fafc;
+}
+
+.briefing-projector-stage.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 18px 14px;
+  overflow-y: auto;
+}
+
+.briefing-projector-stage.is-fullscreen .brief-canvas-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.briefing-projector-stage.is-fullscreen .viewport-wrap {
+  width: min(100%, calc((100vh - 190px) * 16 / 9)) !important;
+  max-width: 100%;
+  margin: 0 auto 8px !important;
+}

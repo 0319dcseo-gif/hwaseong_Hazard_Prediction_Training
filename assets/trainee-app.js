@@ -216,6 +216,25 @@
       });
     }
 
+    if ($('guideBackBtn')) {
+      $('guideBackBtn').addEventListener('click', function () {
+        cancelLoop();
+        state.isPracticeMode = false;
+        showScreen('entry');
+      });
+    }
+
+    if ($('quizBackBtn')) {
+      $('quizBackBtn').addEventListener('click', function () {
+        if (!state.isPracticeMode && state.qIndex > 0 && !state.qFinished) {
+          if (!confirm('처음 화면으로 돌아가서 차종·정보를 다시 선택하시겠습니까?')) return;
+        }
+        cancelLoop();
+        state.isPracticeMode = false;
+        showScreen('entry');
+      });
+    }
+
     if ($('soundToggleBtn')) {
       var syncMuteLabel = function () {
         var m = window.SoundFX && window.SoundFX.isMuted();
@@ -467,9 +486,25 @@
   }
 
   function showScreen(name) {
+    var isQuiz = name === 'quiz';
+    document.body.classList.toggle('quiz-fullscreen-mode', isQuiz);
+    if (isQuiz) {
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        }
+      } catch (e) {}
+    } else {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      } catch (e) {}
+    }
+
     els.screenEntry.style.display = name === 'entry' ? 'block' : 'none';
     els.screenGuide.style.display = name === 'guide' ? 'block' : 'none';
-    els.screenQuiz.style.display = name === 'quiz' ? 'block' : 'none';
+    els.screenQuiz.style.display = isQuiz ? 'flex' : 'none';
     els.screenPreComplete.style.display = name === 'pre_complete' ? 'block' : 'none';
     els.screenResult.style.display = name === 'result' ? 'block' : 'none';
     window.scrollTo(0, 0);
@@ -484,25 +519,26 @@
     if (partNo === 1) {
       $('guideBadge').className = 'q-badge reaction';
       $('guideBadge').textContent = vMeta.icon + ' ' + vMeta.name + ' · PART 1 (1~5번)';
-      $('guideTitle').textContent = '위험 발생 순간 브레이크 반응 측정';
+      $('guideTitle').textContent = '위험 발생 순간 위급정지 반응 측정';
       $('guideDesc').innerHTML =
-        '주행 화면이 움직이다가 <strong>돌발 위험 징후</strong>가 나타납니다.<br>' +
-        '위험이 보이는 즉시 아래 <strong>[🚨 위험 감지! 즉시 브레이크]</strong> 버튼(또는 화면)을 빠르게 터치하세요!';
+        '주행 화면을 보다가 <strong>돌발 위험</strong>이 나타나면<br>' +
+        '아래 <strong>[🚨 위급정지]</strong> 버튼(또는 화면)을 빠르게 누르세요!';
       $('guideTipBox').innerHTML =
-        '💡 <strong>주의사항</strong><br>' +
-        '• <strong>전방 도로</strong>뿐만 아니라 <strong>좌·우 사이드미러, 룸미러, 전방 언더미러</strong>에서도 위험이 나타납니다.<br>' +
-        '• 위험이 나타나기 전에 미리 연타하면 <strong>성급한 클릭(오탐 감점)</strong>으로 기록됩니다.';
+        '<div><strong>💡 꼭 확인해 주세요</strong><br>' +
+        '• <strong>전방 도로</strong>뿐 아니라 <strong>좌·우 사이드미러와 상단 룸미러</strong>에서도 위험이 나타납니다.<br>' +
+        '• 스마트폰을 <strong>가로로 돌리면 게임처럼 더 큰 화면</strong>으로 편하게 보실 수 있습니다.<br>' +
+        '• 위험이 나오기 전에 미리 연타하면 오탐으로 기록됩니다.</div>';
     } else {
       $('guideBadge').className = 'q-badge hotspot';
       $('guideBadge').textContent = vMeta.icon + ' ' + vMeta.name + ' · PART 2 (6~10번)';
-      $('guideTitle').textContent = '숨은 위험 위치 직접 터치하기';
+      $('guideTitle').textContent = '핵심 위험 2곳 직접 터치하기';
       $('guideDesc').innerHTML =
-        '화면 속에 있는 <strong>위험 요소(3~4곳)를 손가락으로 직접 터치</strong>하여 표시하세요.<br>' +
-        '어떤 영역(전방 · 사각지대 · 사이드/룸미러)을 먼저 빨리 찾는지 정밀 측정합니다.';
+        '화면 속에 숨어 있는 <strong>핵심 위험 2곳을 손가락으로 직접 터치</strong>하세요!<br>' +
+        '전방 도로, 사각지대, 사이드·룸미러를 함께 살펴보세요.';
       $('guideTipBox').innerHTML =
-        '💡 <strong>조작 팁</strong><br>' +
-        '• 잘못 찍었으면 <strong>[↩ 방금 찍은 위치 취소]</strong> 버튼을 누르거나 찍은 번호를 다시 터치하면 취소됩니다.<br>' +
-        '• 무작위로 화면 전체를 찍지 않도록 터치 가능 횟수가 제한됩니다. 다 찾으면 <strong>[위험 찾기 완료]</strong>를 누르세요!';
+        '<div><strong>💡 조작 방법</strong><br>' +
+        '• 잘못 찍었으면 <strong>[↩ 방금 취소]</strong>를 누르거나 찍은 번호를 다시 누르면 지워집니다.<br>' +
+        '• 핵심 위험 2곳을 찾은 뒤 <strong>[✅ 선택 완료]</strong>를 누르세요!</div>';
     }
     showScreen('guide');
   }

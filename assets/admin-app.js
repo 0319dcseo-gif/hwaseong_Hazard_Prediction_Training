@@ -953,6 +953,9 @@
       state.brief.clicks = [];
       state.brief.reveal = false;
       if ($('briefLiveFeedbackToast')) $('briefLiveFeedbackToast').style.display = 'none';
+      // 새 문항 선택 시 1~3단계 해설은 기본 접힘 상태로 시작 (빔프로젝터에서 먼저 화면으로 질문·토론 가능!)
+      if ($('briefExplainDrawer')) $('briefExplainDrawer').style.display = 'none';
+      if ($('briefToggleExplainBtn')) $('briefToggleExplainBtn').textContent = '📖 1~3단계 해설 펼치기';
     }
 
     var vMeta = Sync.getVehicleMeta(state.brief.vehicleId);
@@ -964,7 +967,7 @@
     }
     if ($('briefTitle')) $('briefTitle').textContent = q.title || '';
     if ($('briefToggleAnswerBtn')) {
-      $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 콜아웃 숨기기' : '🎯 위험 정답 콜아웃 표시';
+      $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 숨기기' : '🎯 위험 정답 표시';
     }
 
     var sitTxt = q.situation || ('시속 ' + ((q.env && q.env.speedKmh) || 40) + 'km/h 주행 상황');
@@ -1099,12 +1102,12 @@
       var toast = $('briefLiveFeedbackToast');
       toast.style.display = 'block';
       toast.className = 'banner warn';
-      toast.innerHTML = '<div>👀 <strong>전조 징후 포착 정지화면:</strong> 우측 <strong>[2단계 · 사전 예측 단서]</strong>를 바탕으로 교육생들에게 왜 이 순간 미리 감속해야 하는지 짚어주세요!</div>';
+      toast.innerHTML = '<div>👀 <strong>전조 징후 포착 정지화면:</strong> 교육생들과 이 순간의 위험 단서를 먼저 논의한 뒤, 하단 <strong>[📖 1~3단계 해설 펼치기]</strong>로 핵심 원리를 공개하세요!</div>';
     });
 
     $('briefToggleAnswerBtn').addEventListener('click', function () {
       state.brief.reveal = !state.brief.reveal;
-      $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 콜아웃 숨기기' : '🎯 위험 정답 콜아웃 표시';
+      $('briefToggleAnswerBtn').textContent = state.brief.reveal ? '🙈 위험 정답 숨기기' : '🎯 위험 정답 표시';
       drawBriefingFrame(getBriefingQuestion());
     });
 
@@ -1162,6 +1165,56 @@
       drawBriefingFrame(getBriefingQuestion());
     });
 
+    if ($('briefToggleExplainBtn') && $('briefExplainDrawer')) {
+      $('briefToggleExplainBtn').addEventListener('click', function () {
+        var drawer = $('briefExplainDrawer');
+        var opening = drawer.style.display === 'none' || !drawer.style.display;
+        drawer.style.display = opening ? 'block' : 'none';
+        $('briefToggleExplainBtn').textContent = opening ? '🔼 1~3단계 해설 접기' : '📖 1~3단계 해설 펼치기';
+        if (opening) {
+          setTimeout(function () {
+            try { drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+          }, 40);
+        }
+      });
+    }
+
+    if ($('briefFullscreenBtn') && $('briefProjectorStage')) {
+      var syncFullscreenBtn = function () {
+        var stage = $('briefProjectorStage');
+        var isFull = stage.classList.contains('is-fullscreen');
+        $('briefFullscreenBtn').textContent = isFull ? '🗗 전체화면 닫기 (ESC)' : '🖥️ 전체화면 꽉 채우기';
+      };
+
+      $('briefFullscreenBtn').addEventListener('click', function () {
+        var stage = $('briefProjectorStage');
+        var willOpen = !stage.classList.contains('is-fullscreen');
+        stage.classList.toggle('is-fullscreen', willOpen);
+        syncFullscreenBtn();
+        try {
+          if (willOpen && stage.requestFullscreen) {
+            stage.requestFullscreen().catch(function () {});
+          } else if (!willOpen && document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (e) {}
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && $('briefProjectorStage') && $('briefProjectorStage').classList.contains('is-fullscreen')) {
+          $('briefProjectorStage').classList.remove('is-fullscreen');
+          syncFullscreenBtn();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && $('briefProjectorStage') && $('briefProjectorStage').classList.contains('is-fullscreen')) {
+          $('briefProjectorStage').classList.remove('is-fullscreen');
+          syncFullscreenBtn();
+        }
+      });
+    }
+
     // 시연 화면 직접 클릭 -> 교육생 화면과 동일하게 반응제동 또는 위험위치 마커 찍기 시연!
     $('briefCanvas').addEventListener('pointerdown', function (ev) {
       var q = getBriefingQuestion();
@@ -1188,7 +1241,7 @@
             title: '✅ 제동 성공!',
             sub: '반응시간 ' + (rtMs / 1000).toFixed(2) + '초 (' + rtMs + 'ms)'
           };
-          $('briefToggleAnswerBtn').textContent = '🙈 위험 정답 콜아웃 숨기기';
+          $('briefToggleAnswerBtn').textContent = '🙈 위험 정답 숨기기';
           toast.style.display = 'block';
           toast.className = 'banner ok';
           toast.innerHTML = '<div>✅ <strong>제동 성공!</strong> 출현 후 <strong>' + (rtMs / 1000).toFixed(2) + '초(' + rtMs + 'ms)</strong> 만에 반응했습니다.</div>';

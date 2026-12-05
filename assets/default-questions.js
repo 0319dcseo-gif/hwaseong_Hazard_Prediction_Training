@@ -1,8 +1,8 @@
 /**
- * 화성교통안전체험교육센터 — 고시인성 라운드 3D & 버스 차내 룸미러 문항 DB (v9.0)
+ * 화성교통안전체험교육센터 — 모바일 게임형·고시인성 핵심 2위험 집중 문항 DB (v10.0)
  */
 window.DEFAULT_QUESTION_BANK = {
-  "version": "9.0.0",
+  "version": "10.0.0",
   "updatedAt": "2026-12-05",
   "vehicles": {
     "bus": [
@@ -238,31 +238,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "mirror_kickboard_right",
             "label": "우측 사이드미러 속 접근 전동킥보드"
-          },
-          {
-            "id": "h3",
-            "x": 0.59,
-            "y": 0.51,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "cyclist_cross",
-            "label": "우회전 횡단보도 진입 자전거"
-          },
-          {
-            "id": "h4",
-            "x": 0.065,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_car_left_close",
-            "label": "좌측 미러 근접 승용차 (리어스윙 60cm 침범 주의)"
           }
         ],
         "explanation": "대형버스 우회전 시에는 ①전방 횡단보도뿐 아니라 ②우측 연석 내륜차 궤적, ③우측 미러 이륜차/PM, ④좌측 후미 리어스윙(최대 60cm 바깥 돌출) 4대 사각을 동시에 점검해야 합니다.",
         "situation": "시속 20km/h · 사거리 교차로 우회전 진행 중 (우측 깜빡이 ON)",
-        "precursor": "우회전 횡단보도의 자전거, 연석 끝 보행자(내륜차 궤적), 우측 미러 전동킥보드, 좌측 미러 근접 승용차(리어스윙 반경) 4곳이 동시에 맞물린 복합 상황입니다."
+        "precursor": "① 우측 연석 끝단 보행자 (내륜차 보도침범 위험) ② 우측 사이드미러 속 접근 전동킥보드 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "bus_q7",
@@ -279,13 +259,13 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.72,
-            "y": 0.57,
+            "x": 0.79,
+            "y": 0.47,
             "r": 0.108,
             "zone": "right_blind",
-            "riskType": "visible",
-            "actor": "senior_step",
-            "label": "차도로 내려와 다가오는 고령 승객"
+            "riskType": "latent",
+            "actor": "parked_suv_ped",
+            "label": "정류장 앞 불법주정차 SUV 뒤 은폐 보행자"
           },
           {
             "id": "h2",
@@ -296,31 +276,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "mirror_moto_right",
             "label": "이격된 틈새(우측 미러)로 파고드는 배달 이륜차"
-          },
-          {
-            "id": "h3",
-            "x": 0.79,
-            "y": 0.47,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "parked_suv_ped",
-            "label": "정류장 앞 불법주정차 SUV 뒤 은폐 보행자"
-          },
-          {
-            "id": "h4",
-            "x": 0.065,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_car_left",
-            "label": "좌측 사이드미러 속 추월 진입 차량"
           }
         ],
         "explanation": "불법주정차 때문에 보도와 떨어져 이격 정차할 때 가장 치명적인 사고가 우측 틈새 오토바이와 하차 승객의 충돌입니다. 개문 전 우측 미러 재확인이 생명선입니다.",
         "situation": "시속 20km/h · 정류장 불법주정차 때문에 보도와 떨어져 이격 정차 진입 중",
-        "precursor": "정류장 앞 SUV가 시야를 가려 그 뒤에서 보행자가 고개를 내밀고, 벌어진 우측 틈새로 오토바이와 고령 승객이 동시에 접근하고 있습니다."
+        "precursor": "① 정류장 앞 불법주정차 SUV 뒤 은폐 보행자 ② 이격된 틈새(우측 미러)로 파고드는 배달 이륜차 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "bus_q8",
@@ -354,27 +314,17 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "visible",
             "actor": "kickboard_dark",
             "label": "전방 차선 가장자리 무등화 전동킥보드"
-          },
-          {
-            "id": "h3",
-            "x": 0.8,
-            "y": 0.48,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "alley_headlight",
-            "label": "우측 골목 출구에서 비치는 차량 전조등 불빛"
           }
         ],
         "explanation": "야간에는 전조등 불빛 범위 밖의 어두운 복장 보행자와 골목길 간접 불빛(전조등 반사광)을 통해 보이지 않는 진입 차량을 미리 예측해야 합니다.",
         "situation": "야간 시속 30km/h · 상가·이면도로 직진 주행 중",
-        "precursor": "좌측 정차 탑차 뒤 그림자 속 보행자, 차로 가장자리 어두운 킥보드, 우측 골목 출구에서 비쳐 나오는 진입 차량 전조등 불빛이 핵심 예측 단서입니다."
+        "precursor": "① 좌측 정차 트럭 뒤 어두운 옷 보행자 ② 전방 차선 가장자리 무등화 전동킥보드 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "bus_q9",
         "no": 9,
         "type": "hotspot",
-        "title": "어린이보호구역(스쿨존) 하교 시간 전방·하단 사각 탐색",
+        "title": "어린이보호구역(스쿨존) 굴러온 축구공 & 언더미러 사각 어린이 탐색",
         "env": {
           "weather": "day",
           "road": "school",
@@ -395,16 +345,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.77,
-            "y": 0.59,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "child_chasing",
-            "label": "공을 보고 차도로 뛰어나오려는 어린이"
-          },
-          {
-            "id": "h3",
             "x": 0.815,
             "y": 0.29,
             "r": 0.108,
@@ -412,21 +352,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "under_mirror_child",
             "label": "전방 하단 사각거울(언더미러) 속 작은 어린이"
-          },
-          {
-            "id": "h4",
-            "x": 0.34,
-            "y": 0.47,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "uturn_car",
-            "label": "대향차선 중앙선 침범 불법 유턴 시도 차량"
           }
         ],
         "explanation": "공이 굴러오면 반드시 뒤따라 어린이가 튀어나옵니다. 또한 버스 정차·서행 중에는 운전석 바로 아래 사각지대를 비추는 전방 언더미러 확인이 필수입니다.",
         "situation": "시속 25km/h · 하교 시간 스쿨존 서행 주행 중",
-        "precursor": "차도로 통통 튀며 굴러나온 축구공과 이를 쫓아 몸을 숙인 어린이, 버스 코앞 사각을 비추는 전방 언더미러 속 어린이, 대향 불법 유턴 차량을 함께 읽어야 합니다."
+        "precursor": "① 차도 안으로 굴러 들어온 축구공 ② 전방 하단 사각거울(언더미러) 속 작은 어린이 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "bus_q10",
@@ -453,26 +383,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.57,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "bus_stopped_ahead",
-            "label": "전방 정류장 꼬리물기 정체 중인 선행 버스"
-          },
-          {
-            "id": "h3",
-            "x": 0.77,
-            "y": 0.6,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "ped_umbrella",
-            "label": "우산을 깊게 써 시야가 가린 보도 끝 보행자"
-          },
-          {
-            "id": "h4",
             "x": 0.5,
             "y": 0.085,
             "r": 0.108,
@@ -484,7 +394,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "빗길에서 끼어드는 승용차와 전방 정차 버스를 늦게 발견해 급제동하면 차내 룸미러 속 입석 승객이 크게 넘어집니다(차내 전도사고). 평소보다 차간거리를 1.5배 이상 확보해 부드럽게 감속하세요.",
         "situation": "빗길 시속 45km/h · 우천 도심 간선도로 주행 중",
-        "precursor": "전방 정류장 앞 정차 버스(원거리)와 좌측 1차로에서 급끼어들기 시도 승용차, 우측 우산 보행자, 그리고 상단 차내 룸미러 속 손잡이를 잡지 않은 입석 승객을 함께 파악해야 합니다."
+        "precursor": "① 실선 구간에서 전용차로로 급끼어들기 하는 승용차 ② 차내 룸미러 속 손잡이를 놓친 입석 승객 (급제동 시 차내 전도 위험) — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       }
     ],
     "truck": [
@@ -566,7 +476,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "화물차 조수석 하단 사각지대(B필러~전륜 옆)는 승용차가 통째로 가려집니다. IC 합류 구간 통과 전 미리 우측 가속차로 차량 유무를 살피고 방어 감속해야 합니다.",
         "situation": "시속 80km/h · 고속도로 IC 우측 합류구간 통과 중",
-        "precursor": "우측 합류 가속차로 끝단에서 승용차가 좌측 깜빡이를 켠 채 화물차 앞쪽으로 바짝 끼어들며 제동등이 점등됩니다."
+        "precursor": "우측 가속차로에서 나란히 달리던 승용차가 좌측 깜빡이를 켜고 본선으로 부드럽게 끼어들며 앞쪽에서 제동등을 점등합니다."
       },
       {
         "id": "truck_q3",
@@ -642,7 +552,7 @@ window.DEFAULT_QUESTION_BANK = {
         "id": "truck_q5",
         "no": 5,
         "type": "reaction",
-        "title": "야간 고속도로 갓길 정차 고장차 앞에서 운전자 돌발 출현 (2차 사고)",
+        "title": "야간 고속도로 갓길 정차 고장차 앞 운전자 보행 (2차 사고 위험)",
         "env": {
           "weather": "night",
           "road": "highway",
@@ -659,7 +569,7 @@ window.DEFAULT_QUESTION_BANK = {
           "preY": 0.55,
           "postX": 0.66,
           "postY": 0.63,
-          "label": "갓길 정차 고장차 앞범퍼 너머 차로로 튀어나오는 운전자",
+          "label": "완전 정차된 갓길 고장차 앞에서 차로 쪽으로 걸어 나오는 운전자",
           "burstSec": 0.48
         },
         "ambient": [
@@ -675,8 +585,8 @@ window.DEFAULT_QUESTION_BANK = {
           }
         ],
         "explanation": "야간 고속도로 2차 사고 치사율은 일반 사고의 6배 이상입니다. 전방 갓길에 비상등이나 정차 차량이 보이면 즉시 좌측 여유 공간 확보 및 감속 대응을 해야 합니다.",
-        "situation": "야간 시속 85km/h · 고속도로 본선 주행 중 우측 갓길 고장차 발견",
-        "precursor": "우측 갓길에 비상등을 켜고 정차한 고장 승용차의 앞범퍼 너머로 안전삼각대·확인 작업을 하던 운전자가 차로 쪽으로 갑자기 걸어 나옵니다."
+        "situation": "야간 시속 85km/h · 고속도로 본선 주행 중 우측 갓길 정차차량 접근",
+        "precursor": "우측 갓길에 비상등과 안전삼각대를 세우고 완전히 멈춰 선 고장 승용차 앞쪽으로, 점검 중이던 운전자가 차로 가장자리로 걸어 나옵니다."
       },
       {
         "id": "truck_q6",
@@ -703,26 +613,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.58,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "bus_stopped_ahead",
-            "label": "IC 출구 램프 본선까지 이어진 정체 후미 차량"
-          },
-          {
-            "id": "h3",
-            "x": 0.935,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_car_right_shoulder",
-            "label": "우측 사이드미러 속 갓길 불법 추월 차량"
-          },
-          {
-            "id": "h4",
             "x": 0.065,
             "y": 0.44,
             "r": 0.108,
@@ -734,7 +624,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "IC 분기점 앞 500m는 급끼어들기와 램프 정체가 동시에 발생합니다. 좌측 차로에 대형트럭이 나란히 있으면 급핸들 회피도 불가능하므로 사전 감속만이 유일한 해법입니다.",
         "situation": "시속 80km/h · 고속도로 IC 출구 분기점 통과 중",
-        "precursor": "출구 정체 행렬(전방)을 뒤늦게 본 1차로 승용차의 대각선 칼치기, 우측 미러 갓길 추월차, 좌측 미러 대형트럭 병행으로 급핸들 회피가 불가능한 상황입니다."
+        "precursor": "① 출구를 놓쳐 1차로에서 대각선 급진입하는 승용차 ② 좌측 사이드미러 밀착 주행 대형트럭 (급회피 불가) — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "truck_q7",
@@ -761,16 +651,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.935,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_moto_right",
-            "label": "우측 사이드미러 하단 사각 자전거/이륜차"
-          },
-          {
-            "id": "h3",
             "x": 0.72,
             "y": 0.56,
             "r": 0.108,
@@ -778,21 +658,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "visible",
             "actor": "child_chasing",
             "label": "점멸 신호에 뛰어 건너오는 우측 횡단보도 학생"
-          },
-          {
-            "id": "h4",
-            "x": 0.37,
-            "y": 0.5,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "uturn_car",
-            "label": "교차로 내 회전 반경 침범 대향 좌회전 차량"
           }
         ],
         "explanation": "대형화물차 우회전 사망사고의 대다수는 전방 언더미러와 우측 보조미러 미확인에서 비롯됩니다. 정지선 일시정지 후 거울 2개를 교차 확인하세요.",
         "situation": "시속 15km/h · 도심 교차로 우회전 진입 중 (우측 깜빡이 ON)",
-        "precursor": "전방 언더미러 속 범퍼 앞 보행자, 우측 사이드미러 이륜차, 횡단보도 뛰어오는 학생, 좌측 회전반경 침범 대향차량 등 대형차 4대 사각을 모두 점검해야 합니다."
+        "precursor": "① 전방 언더미러 속 범퍼 바로 앞 보행자 ② 점멸 신호에 뛰어 건너오는 우측 횡단보도 학생 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "truck_q8",
@@ -819,16 +689,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.69,
-            "y": 0.5,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "ped_curb",
-            "label": "공사 표지판 뒤에 일부 가려진 수신호 작업자"
-          },
-          {
-            "id": "h3",
             "x": 0.4,
             "y": 0.48,
             "r": 0.108,
@@ -836,21 +696,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "visible",
             "actor": "uturn_car",
             "label": "대향차선 중앙선 침범 과속 진입 차량"
-          },
-          {
-            "id": "h4",
-            "x": 0.065,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_car_left_close",
-            "label": "좌측 사이드미러 속 무리하게 추월 중인 SUV"
           }
         ],
         "explanation": "빗길 내리막에서 공사구간을 피해 급히 좌측으로 차로를 틀면 추월 중인 후측방 차량과 충돌하거나 잭나이프 현상이 발생합니다. 배기브레이크·저단 감속이 우선입니다.",
         "situation": "빗길 시속 60km/h · 우천 도로 공사구간 접근 중",
-        "precursor": "전방 우측 차로를 막은 주황색 라바콘과 수신호 작업자, 중앙선을 넘어오는 대향 차량, 좌측 미러로 추월해 오는 차량이 맞물려 사전 감속이 필수입니다."
+        "precursor": "① 우측 차로를 막고 있는 공사 라바콘 및 중장비 ② 대향차선 중앙선 침범 과속 진입 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "truck_q9",
@@ -867,16 +717,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.35,
-            "y": 0.55,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "latent",
-            "actor": "truck_hidden_ped",
-            "label": "좌측 개방된 탑차 뒷문 옆 하역 작업자"
-          },
-          {
-            "id": "h2",
             "x": 0.74,
             "y": 0.59,
             "r": 0.108,
@@ -886,7 +726,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "차도 가장자리로 손수레를 끌고 나오는 상인"
           },
           {
-            "id": "h3",
+            "id": "h2",
             "x": 0.55,
             "y": 0.48,
             "r": 0.108,
@@ -898,7 +738,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "상가 밀집 구간에서는 정차 차량의 흰색 후진등 점등 여부와 탑차 문 열림 반경을 미리 읽어야 접촉 사고를 예방할 수 있습니다.",
         "situation": "시속 25km/h · 상가·전통시장 하역 혼잡 도로 서행 중",
-        "precursor": "전방 정차 차량의 하얀색 후진등 점등(출차 징후), 우측 차도로 손수레(리어카)를 밀고 나오는 상인, 좌측 탑차 뒤 하역 작업자의 움직임을 읽어야 합니다."
+        "precursor": "① 차도 가장자리로 손수레를 끌고 나오는 상인 ② 전방 후진등(흰색 등)이 켜진 채 출차 준비 중인 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "truck_q10",
@@ -925,26 +765,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.77,
-            "y": 0.59,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "dark_ped_shoulder",
-            "label": "우측 갓길 어두운 옷 보행자"
-          },
-          {
-            "id": "h3",
-            "x": 0.29,
-            "y": 0.49,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "alley_headlight",
-            "label": "좌측 농로/진입로에서 본선으로 나오는 전조등"
-          },
-          {
-            "id": "h4",
             "x": 0.5,
             "y": 0.085,
             "r": 0.108,
@@ -956,7 +776,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "야간 국도의 미등 불량 농기계는 시속 15km 미만으로 주행해 발견했을 때는 이미 제동거리가 부족합니다. 원거리 반사판·실루엣 변화에 즉시 감속해야 합니다.",
         "situation": "야간 시속 65km/h · 외곽 국도 직진 주행 중",
-        "precursor": "전방의 반사판 달린 초저속 경운기(농기계), 우측 갓길 어두운 복장 보행자, 좌측 농로에서 나오는 전조등, 룸미러 속 고속 추종 차량이 동시에 존재합니다."
+        "precursor": "① 후미등이 흐릿한 전방 초저속 농기계(경운기) ② 후방에서 고속으로 따라붙는 후속 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       }
     ],
     "taxi": [
@@ -1170,26 +990,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.935,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_moto_right",
-            "label": "우측 사이드미러로 차와 보도 사이를 파고드는 배달 오토바이"
-          },
-          {
-            "id": "h2",
-            "x": 0.77,
-            "y": 0.58,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "visible",
-            "actor": "kickboard_dark",
-            "label": "하차 예정 보도 가장자리 주행 중인 전동킥보드"
-          },
-          {
-            "id": "h3",
             "x": 0.57,
             "y": 0.47,
             "r": 0.108,
@@ -1199,19 +999,19 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "전방 정차 시내버스 앞에서 고개 내미는 무단횡단자"
           },
           {
-            "id": "h4",
-            "x": 0.065,
+            "id": "h2",
+            "x": 0.935,
             "y": 0.44,
             "r": 0.108,
             "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_car_left",
-            "label": "좌측 사이드미러 속 고속 통과 차량"
+            "riskType": "latent",
+            "actor": "mirror_moto_right",
+            "label": "우측 사이드미러로 차와 보도 사이를 파고드는 배달 오토바이"
           }
         ],
         "explanation": "교통위험학 대표 시나리오: ①급정거하는 선행 차량(위험A)만 보고 좌측으로 핸들을 꺾으면 맞은편 대향차(위험B)와 정면충돌하고, 무작정 급제동하면 룸미러 속 근접 추종차(위험C)와 추돌합니다.",
         "situation": "시속 15km/h · 보도 승하차 정차 접근 중 (우측 깜빡이 ON)",
-        "precursor": "우측 미러로 파고드는 오토바이, 보도 가장자리 킥보드, 전방 정차 버스 앞에서 고개 내미는 무단횡단자, 좌측 미러 통과 차량을 입체적으로 탐색해야 합니다."
+        "precursor": "① 전방 정차 시내버스 앞에서 고개 내미는 무단횡단자 ② 우측 사이드미러로 차와 보도 사이를 파고드는 배달 오토바이 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "taxi_q7",
@@ -1245,31 +1045,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "open_door_taxi",
             "label": "좌측 정차 차량의 반쯤 열린 뒷문(도어링 위험)"
-          },
-          {
-            "id": "h3",
-            "x": 0.56,
-            "y": 0.48,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "latent",
-            "actor": "cyclist_cross",
-            "label": "골목 사거리에서 전조등 없이 가로지르는 자전거"
-          },
-          {
-            "id": "h4",
-            "x": 0.5,
-            "y": 0.085,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_car_rear",
-            "label": "룸미러 속 경음기/상향등으로 재촉하는 밀착 뒤차"
           }
         ],
         "explanation": "심야 유흥가에서는 뒤차의 재촉에 흔들리지 말고 노면 위 스텔스 취객(누워 있거나 쪼그려 앉은 보행자)과 정차 차량 문 열림을 최우선 경계해야 합니다.",
         "situation": "야간 시속 25km/h · 심야 먹자골목 서행 주행 중",
-        "precursor": "우측 차도 가장자리에서 비틀거리는 취객, 좌측 정차 택시의 열린 문(도어링), 전방 골목을 가로지르는 자전거, 룸미러 속 밀착 뒤차가 핵심 위험입니다."
+        "precursor": "① 차도 가장자리에 비틀거리며 앉아/서 있는 취객 ② 좌측 정차 차량의 반쯤 열린 뒷문(도어링 위험) — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "taxi_q8",
@@ -1303,31 +1083,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "visible",
             "actor": "cutin_sedan",
             "label": "2차로에서 손님 앞으로 대각선 급끼어들기 하는 경쟁 택시"
-          },
-          {
-            "id": "h3",
-            "x": 0.65,
-            "y": 0.63,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "latent",
-            "actor": "luggage_ped",
-            "label": "차선 안쪽에 놓인 대형 여행용 캐리어와 보행자"
-          },
-          {
-            "id": "h4",
-            "x": 0.065,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_truck_left",
-            "label": "좌측 차로 고속 직진 중인 시내버스"
           }
         ],
         "explanation": "호출 승객을 태울 때 내 차 번호판만 찾으며 차도로 걸어 나오는 승객과, 좌측에서 동시에 진입하는 다른 택시의 동선을 함께 살펴야 합니다.",
         "situation": "시속 25km/h · 역세권 호출 승객 탑승지 진입 중 (우측 깜빡이 ON)",
-        "precursor": "휴대폰만 보며 차도로 내려온 호출 승객, 차선 안쪽 빨간 여행용 캐리어, 좌측에서 손님 앞으로 급끼어드는 차량, 좌측 미러 대형차가 동시에 겹칩니다."
+        "precursor": "① 호출 앱 화면만 보며 차도로 내려오는 승객 ② 2차로에서 손님 앞으로 대각선 급끼어들기 하는 경쟁 택시 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "taxi_q9",
@@ -1354,16 +1114,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.74,
-            "y": 0.57,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "visible",
-            "actor": "child_chasing",
-            "label": "우측 횡단보도로 뛰어 진입하는 어린이"
-          },
-          {
-            "id": "h3",
             "x": 0.935,
             "y": 0.44,
             "r": 0.108,
@@ -1371,21 +1121,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "mirror_moto_right",
             "label": "우측 사이드미러 속 우회전 안쪽 추월 이륜차"
-          },
-          {
-            "id": "h4",
-            "x": 0.39,
-            "y": 0.49,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "uturn_car",
-            "label": "교차로 한가운데 꼬리물기 정체 중인 좌회전 차량"
           }
         ],
         "explanation": "선행 차량이 황색신호에 통과할 것이라 예단하고 가속하면 급제동 추돌로 이어집니다. 교차로 진입 전 브레이크 위에 발을 옮기는 커버 브레이킹이 핵심입니다.",
         "situation": "시속 35km/h · 도심 사거리 교차로 우회전 접근 중 (우측 깜빡이 ON)",
-        "precursor": "정지선 앞 브레이크등 켜고 선 앞차, 우측 횡단보도로 뛰어드는 어린이, 우측 미러 안쪽 파고드는 오토바이, 교차로 좌측 꼬리물기 차량을 확인해야 합니다."
+        "precursor": "① 황색신호에 정지선 앞에서 급제동한 선행 차량 ② 우측 사이드미러 속 우회전 안쪽 추월 이륜차 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "taxi_q10",
@@ -1412,26 +1152,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.63,
-            "y": 0.5,
-            "r": 0.108,
-            "zone": "front",
-            "riskType": "latent",
-            "actor": "bus_front_ped",
-            "label": "전방 정차 버스 앞 사각에서 나오는 우산 보행자"
-          },
-          {
-            "id": "h3",
-            "x": 0.8,
-            "y": 0.52,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "latent",
-            "actor": "alley_headlight",
-            "label": "우측 상가 주차장 출구에서 전면 돌출 중인 차량"
-          },
-          {
-            "id": "h4",
             "x": 0.5,
             "y": 0.085,
             "r": 0.108,
@@ -1443,7 +1163,7 @@ window.DEFAULT_QUESTION_BANK = {
         ],
         "explanation": "빗길 물웅덩이를 급핸들로 피하면 인접 차로 충돌이나 수막 미끄러짐이 발생합니다. 원거리 노면 스캔과 감속 통과가 안전합니다.",
         "situation": "빗길 시속 40km/h · 우천 상가도로 직진 주행 중",
-        "precursor": "내 차로 바닥의 깊은 물웅덩이·포트홀, 정차 버스 앞에서 나오는 보행자, 우측 주차장 출구에서 코를 내미는 차량, 룸미러 근접 뒤차를 함께 살펴야 합니다."
+        "precursor": "① 차로 중앙 깊은 물웅덩이·포트홀 (수막/타이어 파손 위험) ② 젖은 노면에서 바짝 붙어 오는 후방 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       }
     ],
     "general": [
@@ -1669,31 +1389,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "mirror_kickboard_right",
             "label": "우측 사이드미러 속 갓길 직진 전동킥보드"
-          },
-          {
-            "id": "h3",
-            "x": 0.41,
-            "y": 0.49,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "uturn_car",
-            "label": "합류 차로로 다가오는 좌측 직진/유턴 차량"
-          },
-          {
-            "id": "h4",
-            "x": 0.5,
-            "y": 0.085,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_car_rear",
-            "label": "룸미러 속 정지거리 없이 바짝 붙은 뒤차"
           }
         ],
         "explanation": "우회전 일시정지 시 내 차 뒤를 바짝 따르는 후속 차량 추돌을 막으려면 미리 브레이크등을 여러 번 점멸(예고 제동)하며 부드럽게 정지해야 합니다.",
         "situation": "시속 20km/h · 교차로 우회전 진행 중 (우측 깜빡이 ON)",
-        "precursor": "우측 횡단보도 앞 스마트폰 보행자, 우측 미러 전동킥보드, 좌측에서 합류하는 차량, 룸미러 속 바짝 붙은 뒤차(급정지 추돌 위험) 4곳을 탐색합니다."
+        "precursor": "① 우측 횡단보도 진입 직전 스마트폰 보행자 ② 우측 사이드미러 속 갓길 직진 전동킥보드 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "gen_q7",
@@ -1727,21 +1427,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "child_chasing",
             "label": "정차 차량 뒤에서 공을 쫓아 나오려는 어린이"
-          },
-          {
-            "id": "h3",
-            "x": 0.35,
-            "y": 0.55,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "latent",
-            "actor": "open_door_taxi",
-            "label": "좌측 주차 차량의 열리는 운전석 문"
           }
         ],
         "explanation": "전기차·하이브리드 저속 주행 시 엔진음이 작아 보행자와 어린이가 차량 접근을 모릅니다. 이면도로에서는 잠재 단서(공, 차 문 틈, 차량 바퀴 움직임)를 먼저 읽어야 합니다.",
         "situation": "시속 25km/h · 스쿨존 겸 주거지 도로 서행 주행 중",
-        "precursor": "차도로 굴러나오는 축구공(현존 단서)과 그 뒤에서 튀어나오려는 어린이(잠재 위험), 좌측 정차 차량의 열리는 운전석 문이 동시에 나타납니다."
+        "precursor": "① 차도 중앙으로 굴러나온 공 ② 정차 차량 뒤에서 공을 쫓아 나오려는 어린이 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "gen_q8",
@@ -1775,31 +1465,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "merging_car_right",
             "label": "우측 합류차로에서 본선으로 진입 중인 차량"
-          },
-          {
-            "id": "h3",
-            "x": 0.065,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_truck_left",
-            "label": "좌측 사이드미러 속 고속 주행 대형 화물차"
-          },
-          {
-            "id": "h4",
-            "x": 0.5,
-            "y": 0.085,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "visible",
-            "actor": "mirror_car_rear",
-            "label": "룸미러 속 근접 추종 승용차"
           }
         ],
         "explanation": "고속도로에서 전방 급정체를 만났을 때 즉시 비상등을 켜서 뒤차에 알리는 것만으로도 연쇄 추돌 사고를 크게 줄일 수 있습니다.",
         "situation": "시속 85km/h · 고속도로 본선 합류·정체 구간 주행 중",
-        "precursor": "전방 비상등 급감속 차량, 우측 합류차로 진입 차량, 좌측 미러 대형 화물차, 룸미러 근접 뒤차까지 360도 방어 인지가 필요한 상황입니다."
+        "precursor": "① 전방 비상등 점멸 및 급감속 중인 차량 ② 우측 합류차로에서 본선으로 진입 중인 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "gen_q9",
@@ -1826,16 +1496,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.935,
-            "y": 0.44,
-            "r": 0.108,
-            "zone": "mirror",
-            "riskType": "latent",
-            "actor": "mirror_moto_right",
-            "label": "우측 사이드미러 속 전조등 끈 배달 스쿠터"
-          },
-          {
-            "id": "h3",
             "x": 0.56,
             "y": 0.49,
             "r": 0.108,
@@ -1843,21 +1503,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "visible",
             "actor": "reversing_car",
             "label": "전방 노상주차 구획에서 후진 출차 중인 차량"
-          },
-          {
-            "id": "h4",
-            "x": 0.77,
-            "y": 0.59,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "visible",
-            "actor": "kickboard_dark",
-            "label": "우측 차도 가장자리 2인 탑승 전동킥보드"
           }
         ],
         "explanation": "야간 상가 도로에서는 네온사인과 간판 불빛에 자동차 등화류와 보행자 윤곽이 묻힙니다. 전방 1곳에 시선을 고정하지 말고 미러와 노면 가장자리를 순환 스캔하세요.",
         "situation": "야간 시속 35km/h · 야간 상가 밀집 도로 주행 중",
-        "precursor": "좌측 탑차 뒤 무단횡단 보행자, 우측 미러 배달 오토바이, 전방 흰색 후진등을 켜고 출차하는 차량, 우측 차도 가장자리 전동킥보드를 찾아야 합니다."
+        "precursor": "① 좌측 정차 탑차 뒤 무단횡단 보행자 ② 전방 노상주차 구획에서 후진 출차 중인 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       },
       {
         "id": "gen_q10",
@@ -1884,16 +1534,6 @@ window.DEFAULT_QUESTION_BANK = {
           },
           {
             "id": "h2",
-            "x": 0.76,
-            "y": 0.59,
-            "r": 0.108,
-            "zone": "right_blind",
-            "riskType": "visible",
-            "actor": "road_cones",
-            "label": "우측 배수로 보수 공사 라바콘"
-          },
-          {
-            "id": "h3",
             "x": 0.065,
             "y": 0.44,
             "r": 0.108,
@@ -1901,21 +1541,11 @@ window.DEFAULT_QUESTION_BANK = {
             "riskType": "latent",
             "actor": "mirror_car_left_close",
             "label": "차로 변경하려는 좌측 사이드미러 사각 근접 차량"
-          },
-          {
-            "id": "h4",
-            "x": 0.39,
-            "y": 0.48,
-            "r": 0.108,
-            "zone": "left_blind",
-            "riskType": "visible",
-            "actor": "car_oncoming",
-            "label": "중앙선 가까이 물보라를 일으키며 마주 오는 차량"
           }
         ],
         "explanation": "앞을 가린 정차 버스를 추월하기 위해 좌측 차로로 변경할 때는 ①버스 앞 무단횡단자(우측 시야)와 ②좌측 미러 후측방 차량을 동시에 확인해야 합니다.",
         "situation": "빗길 시속 40km/h · 정차 버스를 피해 좌측 차로 변경 준비 중 (좌측 깜빡이 ON)",
-        "precursor": "전방 정차 버스 앞에서 나오는 보행자, 우측 공사 라바콘, 차로 변경하려는 좌측 사이드미러 근접 차량, 중앙선 너머 대향 차량을 동시에 확인해야 합니다."
+        "precursor": "① 정차 시내버스 앞으로 뛰어 나오는 우산 보행자 ② 차로 변경하려는 좌측 사이드미러 사각 근접 차량 — 두 핵심 위험을 한눈에 구분해 클릭해 보세요."
       }
     ]
   },
@@ -1967,9 +1597,9 @@ window.DEFAULT_QUESTION_BANK = {
         "no": "예시 2",
         "isExample": true,
         "type": "hotspot",
-        "title": "[예시 2 · 위치탐색] 교차로 우회전 진입 시 전방·우측보도·사이드미러 3중 위험 찾기",
+        "title": "[예시 2 · 위치탐색] 교차로 우회전 시 우측 보도 보행자 & 미러 사각 2대 위험 찾기",
         "situation": "교차로 20km/h 우회전 진입 중 (우측 깜빡이 작동)",
-        "precursor": "① 전방 정지선 앞 선행 차량의 빨간 브레이크등 점등 → ② 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ③ 우측 사이드미러(대형차는 언더미러 포함) 속 틈새로 빠르게 파고드는 오토바이",
+        "precursor": "① 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ② 전방 언더미러 속 범퍼 바로 앞 어린이 포착",
         "env": {
           "weather": "day",
           "road": "intersection",
@@ -1980,16 +1610,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.55,
-            "y": 0.5,
-            "r": 0.11,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "stopped_brake_car",
-            "label": "전방 횡단보도 정지선 앞 급정지 차량 (브레이크등·비상등 점등)"
-          },
-          {
-            "id": "h2",
             "x": 0.75,
             "y": 0.59,
             "r": 0.11,
@@ -1999,7 +1619,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "스마트폰만 보며 우측 횡단보도로 발을 내딛는 보행자"
           },
           {
-            "id": "h3",
+            "id": "h2",
             "x": 0.815,
             "y": 0.29,
             "r": 0.105,
@@ -2009,7 +1629,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "전방 언더미러(원형 사각거울)에 비친 범퍼 바로 앞 어린이"
           }
         ],
-        "explanation": "[체험·설명 포인트] 6~10번 문항은 단순 전방 주시만으로는 풀 수 없도록 설계되었습니다. 전방 브레이크등(위험 A)뿐 아니라 우측 연석 보행자(위험 B), 그리고 사이드미러/언더미러 속 사각지대 위험(위험 C)까지 화면 위에 직접 손가락(마우스)으로 터치한 뒤 [위험 찾기 완료]를 누르시면 됩니다."
+        "explanation": "[체험·설명 포인트] 화면 속 핵심 위험 2곳(우측 보도 보행자 + 미러 사각지대)을 손가락으로 직접 터치한 뒤 [선택 완료]를 누르시면 됩니다. 전방뿐 아니라 미러 속 위험까지 반드시 함께 확인해야 합니다."
       }
     ],
     "truck": [
@@ -2059,9 +1679,9 @@ window.DEFAULT_QUESTION_BANK = {
         "no": "예시 2",
         "isExample": true,
         "type": "hotspot",
-        "title": "[예시 2 · 위치탐색] 교차로 우회전 진입 시 전방·우측보도·사이드미러 3중 위험 찾기",
+        "title": "[예시 2 · 위치탐색] 교차로 우회전 시 우측 보도 보행자 & 미러 사각 2대 위험 찾기",
         "situation": "교차로 20km/h 우회전 진입 중 (우측 깜빡이 작동)",
-        "precursor": "① 전방 정지선 앞 선행 차량의 빨간 브레이크등 점등 → ② 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ③ 우측 사이드미러(대형차는 언더미러 포함) 속 틈새로 빠르게 파고드는 오토바이",
+        "precursor": "① 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ② 전방 언더미러 속 범퍼 바로 앞 어린이 포착",
         "env": {
           "weather": "day",
           "road": "intersection",
@@ -2072,16 +1692,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.55,
-            "y": 0.5,
-            "r": 0.11,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "stopped_brake_car",
-            "label": "전방 횡단보도 정지선 앞 급정지 차량 (브레이크등·비상등 점등)"
-          },
-          {
-            "id": "h2",
             "x": 0.75,
             "y": 0.59,
             "r": 0.11,
@@ -2091,7 +1701,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "스마트폰만 보며 우측 횡단보도로 발을 내딛는 보행자"
           },
           {
-            "id": "h3",
+            "id": "h2",
             "x": 0.815,
             "y": 0.29,
             "r": 0.105,
@@ -2101,7 +1711,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "전방 언더미러(원형 사각거울)에 비친 범퍼 바로 앞 어린이"
           }
         ],
-        "explanation": "[체험·설명 포인트] 6~10번 문항은 단순 전방 주시만으로는 풀 수 없도록 설계되었습니다. 전방 브레이크등(위험 A)뿐 아니라 우측 연석 보행자(위험 B), 그리고 사이드미러/언더미러 속 사각지대 위험(위험 C)까지 화면 위에 직접 손가락(마우스)으로 터치한 뒤 [위험 찾기 완료]를 누르시면 됩니다."
+        "explanation": "[체험·설명 포인트] 화면 속 핵심 위험 2곳(우측 보도 보행자 + 미러 사각지대)을 손가락으로 직접 터치한 뒤 [선택 완료]를 누르시면 됩니다. 전방뿐 아니라 미러 속 위험까지 반드시 함께 확인해야 합니다."
       }
     ],
     "taxi": [
@@ -2151,9 +1761,9 @@ window.DEFAULT_QUESTION_BANK = {
         "no": "예시 2",
         "isExample": true,
         "type": "hotspot",
-        "title": "[예시 2 · 위치탐색] 교차로 우회전 진입 시 전방·우측보도·사이드미러 3중 위험 찾기",
+        "title": "[예시 2 · 위치탐색] 교차로 우회전 시 우측 보도 보행자 & 미러 사각 2대 위험 찾기",
         "situation": "교차로 25km/h 우회전 진입 중 (우측 깜빡이 작동)",
-        "precursor": "① 전방 정지선 앞 선행 차량의 빨간 브레이크등 점등 → ② 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ③ 우측 사이드미러(대형차는 언더미러 포함) 속 틈새로 빠르게 파고드는 오토바이",
+        "precursor": "① 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ② 우측 사이드미러 속 연석 틈새로 파고드는 배달 오토바이 포착",
         "env": {
           "weather": "day",
           "road": "intersection",
@@ -2164,16 +1774,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.55,
-            "y": 0.5,
-            "r": 0.11,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "stopped_brake_car",
-            "label": "전방 횡단보도 정지선 앞 급정지 차량 (브레이크등·비상등 점등)"
-          },
-          {
-            "id": "h2",
             "x": 0.75,
             "y": 0.59,
             "r": 0.11,
@@ -2183,7 +1783,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "스마트폰만 보며 우측 횡단보도로 발을 내딛는 보행자"
           },
           {
-            "id": "h3",
+            "id": "h2",
             "x": 0.935,
             "y": 0.44,
             "r": 0.11,
@@ -2193,7 +1793,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "우측 사이드미러 속 내 차와 연석 틈새로 파고드는 배달 오토바이"
           }
         ],
-        "explanation": "[체험·설명 포인트] 6~10번 문항은 단순 전방 주시만으로는 풀 수 없도록 설계되었습니다. 전방 브레이크등(위험 A)뿐 아니라 우측 연석 보행자(위험 B), 그리고 사이드미러/언더미러 속 사각지대 위험(위험 C)까지 화면 위에 직접 손가락(마우스)으로 터치한 뒤 [위험 찾기 완료]를 누르시면 됩니다."
+        "explanation": "[체험·설명 포인트] 화면 속 핵심 위험 2곳(우측 보도 보행자 + 미러 사각지대)을 손가락으로 직접 터치한 뒤 [선택 완료]를 누르시면 됩니다. 전방뿐 아니라 미러 속 위험까지 반드시 함께 확인해야 합니다."
       }
     ],
     "general": [
@@ -2243,9 +1843,9 @@ window.DEFAULT_QUESTION_BANK = {
         "no": "예시 2",
         "isExample": true,
         "type": "hotspot",
-        "title": "[예시 2 · 위치탐색] 교차로 우회전 진입 시 전방·우측보도·사이드미러 3중 위험 찾기",
+        "title": "[예시 2 · 위치탐색] 교차로 우회전 시 우측 보도 보행자 & 미러 사각 2대 위험 찾기",
         "situation": "교차로 25km/h 우회전 진입 중 (우측 깜빡이 작동)",
-        "precursor": "① 전방 정지선 앞 선행 차량의 빨간 브레이크등 점등 → ② 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ③ 우측 사이드미러(대형차는 언더미러 포함) 속 틈새로 빠르게 파고드는 오토바이",
+        "precursor": "① 우측 횡단보도 연석에서 고개 숙인 스마트폰 보행자 이동 → ② 우측 사이드미러 속 연석 틈새로 파고드는 배달 오토바이 포착",
         "env": {
           "weather": "day",
           "road": "intersection",
@@ -2256,16 +1856,6 @@ window.DEFAULT_QUESTION_BANK = {
         "hazards": [
           {
             "id": "h1",
-            "x": 0.55,
-            "y": 0.5,
-            "r": 0.11,
-            "zone": "front",
-            "riskType": "visible",
-            "actor": "stopped_brake_car",
-            "label": "전방 횡단보도 정지선 앞 급정지 차량 (브레이크등·비상등 점등)"
-          },
-          {
-            "id": "h2",
             "x": 0.75,
             "y": 0.59,
             "r": 0.11,
@@ -2275,7 +1865,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "스마트폰만 보며 우측 횡단보도로 발을 내딛는 보행자"
           },
           {
-            "id": "h3",
+            "id": "h2",
             "x": 0.935,
             "y": 0.44,
             "r": 0.11,
@@ -2285,7 +1875,7 @@ window.DEFAULT_QUESTION_BANK = {
             "label": "우측 사이드미러 속 내 차와 연석 틈새로 파고드는 배달 오토바이"
           }
         ],
-        "explanation": "[체험·설명 포인트] 6~10번 문항은 단순 전방 주시만으로는 풀 수 없도록 설계되었습니다. 전방 브레이크등(위험 A)뿐 아니라 우측 연석 보행자(위험 B), 그리고 사이드미러/언더미러 속 사각지대 위험(위험 C)까지 화면 위에 직접 손가락(마우스)으로 터치한 뒤 [위험 찾기 완료]를 누르시면 됩니다."
+        "explanation": "[체험·설명 포인트] 화면 속 핵심 위험 2곳(우측 보도 보행자 + 미러 사각지대)을 손가락으로 직접 터치한 뒤 [선택 완료]를 누르시면 됩니다. 전방뿐 아니라 미러 속 위험까지 반드시 함께 확인해야 합니다."
       }
     ]
   }

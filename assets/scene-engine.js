@@ -343,6 +343,40 @@
     return new THREE.CanvasTexture(c);
   }
 
+  /**
+   * 클래식 흑백 오각형 축구공 텍스처 (흰 골프공 느낌 완전 해소!)
+   */
+  function createSoccerBallTexture() {
+    var THREE = window.THREE;
+    var c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    var g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 128);
+
+    function drawPentagon(cx, cy, r) {
+      g.beginPath();
+      for (var i = 0; i < 5; i++) {
+        var a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+        var px = cx + Math.cos(a) * r;
+        var py = cy + Math.sin(a) * r;
+        if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.closePath();
+      g.fillStyle = '#111827'; g.fill();
+    }
+
+    // 위/아래/중단 오각형 검정 패치 & 육각형 이음선
+    g.strokeStyle = '#64748b'; g.lineWidth = 2;
+    [32, 96, 160, 224].forEach(function (x) {
+      drawPentagon(x, 38, 15);
+      drawPentagon(x + 32, 90, 15);
+      g.beginPath(); g.moveTo(x, 38); g.lineTo(x + 32, 90); g.stroke();
+      g.beginPath(); g.moveTo(x, 38); g.lineTo(x - 32, 90); g.stroke();
+    });
+    drawPentagon(128, 6, 14);
+    drawPentagon(128, 122, 14);
+    return new THREE.CanvasTexture(c);
+  }
+
   function addGroundShadow(parent, w, len) {
     var THREE = window.THREE;
     var sh = new THREE.Mesh(
@@ -409,6 +443,7 @@
       gl.textures.plateYellow = createPlateTexture(true);
       gl.textures.plateWhite = createPlateTexture(false);
       gl.textures.schoolBadge = createPlateTexture(true, '어린이보호차량');
+      gl.textures.soccerBall = createSoccerBallTexture();
       gl.textures.glowRed = createGlowTexture('rgba(255,150,150,1)', 'rgba(239,68,68,0.72)');
       gl.textures.glowAmber = createGlowTexture('rgba(255,240,160,1)', 'rgba(245,158,11,0.72)');
       gl.textures.glowWhite = createGlowTexture('rgba(255,255,255,1)', 'rgba(224,242,254,0.65)');
@@ -1188,8 +1223,19 @@
         return { mesh: buildRoundedVehicle({ color: 0xef4444 }), cls: 'stopped_hazard', alwaysBrake: true, hazardBlink: true, motionType: 'road_fixed', isVeh: true };
       case 'tunnel_stopped_car':
         return { mesh: buildRoundedVehicle({ color: 0xfacc15, isSignCar: true }), cls: 'sign_car_fixed', alwaysBrake: true, hazardBlink: true, motionType: 'road_locked', isVeh: true };
-      case 'shoulder_car':
-        return { mesh: buildRoundedVehicle({ color: 0x64748b }), cls: 'shoulder_occluder', hazardBlink: true, motionType: 'road_fixed', isVeh: true };
+      case 'shoulder_car': {
+        // 화물 5번: 갓길에 완전히 정차한 고장차 + 뒤쪽 반사 안전삼각대(도로 고정!)
+        var scMesh = buildRoundedVehicle({ color: 0x64748b });
+        var THREE3 = window.THREE;
+        var triG = new THREE3.Group();
+        var triOuter = new THREE3.Mesh(new THREE3.ConeGeometry(0.46, 0.72, 3), new THREE3.MeshBasicMaterial({ color: 0xef4444 }));
+        triOuter.position.set(0, 0.38, 4.4);
+        var triGlow = makeGlowSprite(gl.textures.glowRed, 1.15, 1.15);
+        triGlow.position.set(0, 0.42, 4.55);
+        triG.add(triOuter, triGlow);
+        scMesh.add(triG);
+        return { mesh: scMesh, cls: 'shoulder_occluder', hazardBlink: true, motionType: 'road_locked', isVeh: true };
+      }
       case 'reversing_car':
         return { mesh: buildRoundedVehicle({ color: 0xf1f5f9, isReversing: true }), cls: 'reversing_car', motionType: 'road_fixed', isVeh: true };
       case 'bus_stopped_ahead':
@@ -1243,10 +1289,13 @@
       case 'rolling_ball': {
         var THREE = window.THREE;
         var bg = new THREE.Group();
-        addGroundShadow(bg, 0.85, 0.85);
-        var b = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), new THREE.MeshLambertMaterial({ color: 0xffffff }));
-        var band = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 8, 16), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
-        b.add(band); b.position.y = 0.35; bg.add(b); bg.userData.ballMesh = b;
+        addGroundShadow(bg, 0.96, 0.96);
+        var b = new THREE.Mesh(
+          new THREE.SphereGeometry(0.42, 22, 16),
+          new THREE.MeshLambertMaterial({ map: gl.textures.soccerBall })
+        );
+        b.position.y = 0.42; // 노면에 정확히 닿아 굴러가는 클래식 축구공!
+        bg.add(b); bg.userData.ballMesh = b;
         return { mesh: bg, cls: 'ball', motionType: 'road_fixed' };
       }
       case 'pothole_puddle':
@@ -2111,12 +2160,19 @@
               if (vanForBall) {
                 var vbHalfL = (vanForBall.mesh.userData && vanForBall.mesh.userData.halfLen) || 2.5;
                 var ballRollT = clamp(elapsed / Math.max(onset, 1.0), 0, 1.2);
-                a.mesh.position.set(lerp(2.75, 1.15, ballRollT), 0, vanForBall.mesh.position.z - vbHalfL - 0.85);
+                a.mesh.position.set(lerp(2.75, 1.05, ballRollT), 0, vanForBall.mesh.position.z - vbHalfL - 0.85);
                 if (a.mesh.userData.ballMesh) {
-                  a.mesh.userData.ballMesh.position.y = 0.35 + Math.abs(Math.sin(elapsed * 6.0)) * 0.20;
-                  a.mesh.userData.ballMesh.rotation.z = elapsed * 7.5;
+                  a.mesh.userData.ballMesh.position.y = 0.42; // 둥둥 뜨지 않고 바닥에서 자연스럽게 굴러감!
+                  a.mesh.userData.ballMesh.rotation.z = elapsed * 6.5;
+                  a.mesh.userData.ballMesh.rotation.x = elapsed * 2.5;
                 }
               }
+            } else if (a.sp.motionType === 'road_locked') {
+              // 갓길 완전 정차 고장차: 도로·가드레일과 100% 동일 속도로 접근해 차가 완전히 서 있음이 명확히 느껴짐!
+              var zAtOnsetLock = -17.5;
+              var zInitLock = zAtOnsetLock - onset * egoMps;
+              a.mesh.position.set(a.baseX, 0, Math.min(-4.2, zInitLock + travelDist));
+              setVehicleLights(a.mesh, true, hazardBlinkOn, hazardBlinkOn);
             } else {
               var ambApproach = lerp(-7.5, 3.2, clamp(elapsed / Math.max(onset + 1.0, 1.8), 0, 1.15));
               a.mesh.position.set(a.baseX, 0, a.baseZ + ambApproach);
@@ -2152,14 +2208,22 @@
                 spinVehicleWheels(a.mesh, wheelSpinRad * 1.3);
               }
             } else if (a.coupledOccluder) {
-              // 어린이 통학차량(bus_q5, gen_q2, ex1) & 화물 5번 갓길 고장차(truck_q5): 반드시 차량 앞범퍼 전방에서 출현!
+              // 어린이 통학차량(어린이는 확 튀어나옴) vs 화물 5번 완전정차 갓길 고장차(성인 운전자는 일정한 속도로 걸어 나옴!)
               var occPos = a.coupledOccluder.mesh.position;
               var occHalfL = (a.coupledOccluder.mesh.userData && a.coupledOccluder.mesh.userData.halfLen) || 2.55;
               var occHalfW = (a.coupledOccluder.mesh.userData && a.coupledOccluder.mesh.userData.halfW) || 1.05;
               wz = occPos.z - occHalfL - 0.90;
               var startX = occPos.x - occHalfW + 0.05;
-              var endX = a.kind === 'shoulder_driver_step' ? 2.45 : 1.65;
-              wx = active ? lerp(startX, endX, prog) : lerp(startX + 0.55, startX, preRatio);
+              var isAdultDriver = a.kind === 'shoulder_driver_step';
+              var endX = isAdultDriver ? 2.55 : 1.65;
+              if (isAdultDriver) {
+                // 성인: 정차된 갓길 고장차 앞에서 일정한 걸음 속도로 차로 쪽으로 걸어 나옴
+                var steadyT = clamp((elapsed - onset * 0.45) / 1.45, 0, 1);
+                wx = lerp(startX + 0.45, endX, steadyT);
+              } else {
+                // 어린이: 차 앞에서 갑자기 확 뛰어나옴
+                wx = active ? lerp(startX, endX, prog) : lerp(startX + 0.55, startX, preRatio);
+              }
               if (crashed) { wz = lerp(wz, -2.5, clamp(crashTime * 3, 0, 1)); wx = lerp(wx, 1.85, 0.5); }
             } else if (a.sp.cls === 'sign_car_fixed') {
               wx = 1.85;
@@ -2171,19 +2235,17 @@
                 a.mesh.userData.arrowSprites.forEach(function (sp, idx) { sp.visible = idx <= phIdx; });
               }
             } else if (a.sp.cls === 'highway_merge') {
-              // 화물 2번: 연기 없이 합류 차량이 앞으로 끼어들며 선명한 빨간 제동등 점등 + 가까워지는 연출!
-              var hp0 = { x: 5.55, z: -12.5 };
-              var hp1 = { x: 4.40, z: -13.5 };
-              var hp2 = { x: 2.05, z: -12.5 };
-              var mT = active ? lerp(0.42, 0.96, prog) : lerp(0.0, 0.42, preRatio);
-              var mPose = evalBezierPose(hp0, hp1, hp2, mT);
-              wx = mPose.x;
+              // 화물 2번: 우측 합류차로에서 나란히 전방 주행하다가 부드러운 대각 각도(최대 ~11°)로 자연스럽게 차로 변경 + 제동등 점등!
+              var mergeT = active ? easeInOutQuad(clamp((elapsed - onset) / 1.35, 0, 1)) : 0;
+              var preGlide = preRatio * 0.35;
+              wx = active ? lerp(5.35 - preGlide, 2.00, mergeT) : (5.35 - preGlide);
               wz = active
-                ? lerp(mPose.z, crashed ? -2.4 : (braking ? -6.0 : -5.2), clamp((elapsed - onset) / 1.35, 0, 1))
-                : mPose.z;
-              a.mesh.rotation.y = active ? lerp(mPose.yaw, 0.04, prog) : mPose.yaw;
+                ? lerp(-13.8, crashed ? -2.6 : (braking ? -6.2 : -5.4), clamp((elapsed - onset) / 1.55, 0, 1))
+                : lerp(-17.5, -13.8, preRatio);
+              // 차체 방향: 세로로 꺾이지 않고 자연스러운 합류 각도(sin 곡선 0 -> +0.20rad -> 0) 유지!
+              a.mesh.rotation.y = active ? Math.sin(mergeT * Math.PI) * 0.20 : 0.04;
               spinVehicleWheels(a.mesh, wheelSpinRad);
-              setVehicleLights(a.mesh, active, hazardBlinkOn, false);
+              setVehicleLights(a.mesh, active && mergeT > 0.35, hazardBlinkOn, false);
             } else if (a.sp.cls === 'oncoming_turn') {
               var tp0 = { x: -4.8, z: -24.0 }, tp1 = { x: -3.2, z: -14.0 }, tp2 = { x: 2.2, z: -11.5 };
               var tU = active ? lerp(0.36, 0.95, prog) : lerp(0.0, 0.36, preRatio);
@@ -2213,8 +2275,14 @@
                 setVehicleLights(a.mesh, active, a.postP.x < a.preP.x && hazardBlinkOn, a.postP.x > a.preP.x && hazardBlinkOn);
               }
             } else {
-              var preCreepX = (a.sp.cls === 'human' || a.sp.cls === 'rider') ? lerp(0, (a.postP.x - a.preP.x) * 0.20, preRatio) : 0;
-              wx = active ? lerp(a.preP.x + preCreepX, a.postP.x, prog) : (a.preP.x + preCreepX);
+              // 일반 성인 보행자는 갑자기 확 튀어나오지 않고 일정한 속도로 자연스럽게 차로 진입!
+              if (a.sp.cls === 'human') {
+                var adultWalkT = clamp((elapsed - onset * 0.35) / 1.65, 0, 1);
+                wx = lerp(a.preP.x, a.postP.x, adultWalkT);
+              } else {
+                var preCreepX = (a.sp.cls === 'rider') ? lerp(0, (a.postP.x - a.preP.x) * 0.20, preRatio) : 0;
+                wx = active ? lerp(a.preP.x + preCreepX, a.postP.x, prog) : (a.preP.x + preCreepX);
+              }
               var zAtOnset = Math.min(-9.5, a.postP.z - 2.0);
               var zStart = zAtOnset - 9.0;
               if (!active) wz = lerp(zStart, zAtOnset, preRatio);
@@ -2239,7 +2307,8 @@
               }
             } else if (a.sp.cls === 'human') {
               a.mesh.rotation.y = a.postP.x < a.preP.x ? -Math.PI / 2 : (a.mirrorSlot === 'under' ? -Math.PI / 2 : Math.PI / 2);
-              applyHumanPose(a.mesh.userData.rig, elapsed, active);
+              var isChildActor = (a.kind === 'child_from_van' || a.kind === 'child_chasing' || a.kind === 'under_mirror_child');
+              applyHumanPose(a.mesh.userData.rig, elapsed, isChildActor ? active : false);
             } else if (a.sp.cls === 'rider') {
               a.mesh.rotation.y = (!a.isMirror && a.postP.x < a.preP.x) ? -Math.PI * 0.36 : 0;
             }
@@ -2286,10 +2355,10 @@
                 hx = a.baseX + (a.isMirror ? 0 : (a.baseX > 1.85 ? -1 : 1) * Math.sin(elapsed * 2.8) * 0.16);
                 a.mesh.position.y = Math.abs(Math.sin(elapsed * 5.0)) * 0.04;
               } else if (a.sp.cls === 'ball') {
-                hx = a.baseX + Math.sin(elapsed * 2.6) * 0.24;
+                hx = a.baseX + Math.sin(elapsed * 2.4) * 0.22;
                 if (a.mesh.userData.ballMesh) {
-                  a.mesh.userData.ballMesh.position.y = 0.35 + Math.abs(Math.sin(elapsed * 5.0)) * 0.22;
-                  a.mesh.userData.ballMesh.rotation.z = elapsed * 5.5;
+                  a.mesh.userData.ballMesh.position.y = 0.42; // 바닥에 붙어 자연스럽게 굴러가는 축구공!
+                  a.mesh.userData.ballMesh.rotation.z = elapsed * 4.5;
                 }
               } else if (a.sp.cls === 'door_car') {
                 setVehicleLights(a.mesh, true, hazardBlinkOn, false);
